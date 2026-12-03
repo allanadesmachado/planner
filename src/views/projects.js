@@ -1,0 +1,57 @@
+// projects
+import { barH, chipArea, chipProj, empty, head, plusBtn, ringH, route } from '../app/shell.js';
+import { S, UI } from '../data/store.js';
+import { ic } from '../core/icons.js';
+import { goalProg, periodLabel, projProg } from '../data/progress.js';
+import { areaOf, byDate, isOpen, projColor, projOf } from '../data/lookups.js';
+import { addDays, dShort, esc, monthStart, relD, today } from '../core/utils.js';
+import { eventsOn } from '../data/recurrence.js';
+import { taskRow } from './task-row.js';
+import { monthGrid } from './calendar.js';
+
+function viewProjects(){
+  const f=route.filter,L=S.projects.filter(p=>f==='all'||(f==='active'?p.status!=='completed':p.status==='completed'));
+  return `<div class="page">${head('Projects.',`${L.length} ${f==='all'?'in total':f}`,`<div class="seg">${[['all','All'],['active','Active'],['completed','Completed']].map(([k,l])=>`<button class="${f===k?'on':''}" data-act="go" data-id="${k==='all'?'projects':'projects-'+k}">${l}</button>`).join('')}</div><button class="btn pri" data-act="new-project">${ic('plus')}New project</button>`)}
+  <div class="grid3">${L.map(projCard).join('')||`<div class="card" style="grid-column:1/-1">${empty('No projects here','Create one to give a goal its own workspace.',plusBtn('new-project','New project'))}</div>`}</div></div>`;
+}
+function projCard(p){
+  const pg=projProg(p),a=areaOf(p.areaId),c=projColor(p);
+  return `<div class="card pcard" data-act="go" data-id="project-${p.id}" data-drop-project="${p.id}"><div style="display:flex;align-items:center;gap:8px"><span class="dot" style="--c:${c}"></span><b style="font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</b>${p.status!=='active'?`<span class="pill">${p.status==='completed'?'Done':'Paused'}</span>`:''}</div>${p.desc?`<div class="sm muted" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(p.desc)}</div>`:''}${barH(pg.frac,c)}<div class="xs muted" style="display:flex;justify-content:space-between"><span>${pg.done} of ${pg.total} tasks · ${Math.round(pg.frac*100)}%</span><span>${p.deadline?'Due '+esc(dShort(p.deadline)):''}</span></div>${a?`<div>${chipArea(a)}</div>`:''}</div>`;
+}
+function goalCard(g,o){
+  o=o||{};const pr=goalProg(g),c=(projOf(g.projectId)&&projColor(projOf(g.projectId)))||(areaOf(g.areaId)&&areaOf(g.areaId).color)||'var(--accent)';
+  let ctl='';
+  if(!g.auto&&g.type==='numeric')ctl=`<span data-act="noop" style="display:inline-flex;gap:4px"><button class="btn sm" data-act="goal-step" data-id="${g.id}" data-d="-1" aria-label="Decrease">−</button><button class="btn sm" data-act="goal-step" data-id="${g.id}" data-d="1" aria-label="Increase">+</button></span>`;
+  if(!g.auto&&g.type==='percent')ctl=`<span data-act="noop"><input type="range" min="0" max="100" value="${g.value||0}" data-goal-range="${g.id}" aria-label="Progress" style="width:140px;accent-color:var(--accent)"></span>`;
+  if(!g.auto&&g.type==='binary')ctl=`<span data-act="noop"><button class="btn sm" data-act="goal-done" data-id="${g.id}">${g.done?'Mark as not done':'Mark as done'}</button></span>`;
+  if(g.type==='checklist'&&(g.checklist||[]).length)ctl=`<span data-act="noop" style="display:flex;flex-direction:column;gap:4px;margin-top:6px;width:100%">${g.checklist.slice(0,5).map(x=>`<span class="cli"><button class="ck sq ${x.done?'on':''}" data-act="goal-cl" data-id="${g.id}" data-cid="${x.id}">${ic('check')}</button><span class="${x.done?'muted':''}">${esc(x.t)}</span></span>`).join('')}</span>`;
+  const meta=[];if(!o.noPeriod&&g.scope)meta.push(esc(periodLabel(g)));if(g.deadline)meta.push('Due '+esc(dShort(g.deadline)));if(g.auto)meta.push(`${pr.done}/${pr.linked} linked tasks`);
+  return `<div class="card gcard" data-act="edit-goal" data-id="${g.id}">${ringH(pr.frac,pr.complete?'✓':Math.round(pr.frac*100)+'',c,52)}<div style="flex:1;min-width:0"><div class="ttl" style="font-weight:500">${esc(g.title)}</div><div class="xs muted" style="margin:2px 0 6px">${esc(pr.label)}${meta.length?' · '+meta.join(' · '):''}</div>${barH(pr.frac,c)}<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center">${chipProj(projOf(g.projectId))||chipArea(areaOf(g.areaId))}${ctl}</div></div></div>`;
+}
+function viewProject(){
+  const p=projOf(route.id);if(!p)return `<div class="page">${head('Not found.','This project no longer exists.',`<button class="btn" data-act="go" data-id="projects">All projects</button>`)}</div>`;
+  const tab=route.tab,c=projColor(p),pg=projProg(p),a=areaOf(p.areaId);
+  const ts=S.tasks.filter(t=>t.projectId===p.id&&t.status!=='archived'),open=ts.filter(isOpen).sort((x,y)=>byDate(x.date||x.due,y.date||y.due)),dn=ts.filter(t=>t.status==='done');
+  const goals=S.goals.filter(g=>g.projectId===p.id),notes=S.notes.filter(n=>n.projectId===p.id);
+  const t0=today(),evs=[];for(let i=0;i<60;i++){const d=addDays(t0,i);S.events.length&&eventsOn(d).filter(e=>e.projectId===p.id).forEach(e=>evs.push(e))}
+  const tabs=[['overview','Overview'],['tasks','Tasks'],['calendar','Calendar'],['notes','Notes']];
+  let body='';
+  if(tab==='tasks')body=`<div class="card"><div class="addrow">${ic('plus')}<input data-addtask="1" data-proj="${p.id}" placeholder="Add a task to ${esc(p.name)}…" aria-label="Add task"></div><div class="tl">${open.map(t=>taskRow(t,{noProj:true})).join('')||empty('No open tasks','Everything here is done.')}</div></div>${dn.length?`<div class="lbl" style="margin:20px 0 8px">Completed · ${dn.length}</div><div class="card"><div class="tl">${dn.map(t=>taskRow(t,{noProj:true})).join('')}</div></div>`:''}`;
+  else if(tab==='calendar')body=`<div class="grid2"><div class="card" style="padding:0;overflow:hidden">${monthGrid(UI.pcal&&UI.pcal[p.id]||monthStart(t0),{compact:true,filter:e=>e.projectId===p.id,pid:p.id})}</div><div class="card"><div class="ch"><span class="lbl">Next 60 days</span>${plusBtn('new-event','Event','data-project="'+p.id+'"').replace('class="btn"','class="btn sm"')}</div>${evs.slice(0,14).map(e=>`<div class="te" data-act="open-event" data-key="${e.key}" style="margin-bottom:6px"><div class="tm" style="width:62px">${esc(dShort(e.date))}</div><div class="bx" style="--c:${esc(e.color)}"><b>${esc(e.title)}</b><div class="xs muted tnum">${e.allDay?'All day':esc(e.start)+'–'+esc(e.end)}</div></div></div>`).join('')||empty('No events','Events linked to this project show up here.')}</div></div>`;
+  else if(tab==='notes')body=`<div class="card"><div class="ch"><span class="lbl">Notes</span>${plusBtn('new-note','Note','data-project="'+p.id+'"').replace('class="btn"','class="btn sm"')}</div>${notes.map(n=>`<div class="nrow" data-act="open-note" data-id="${n.id}" style="border-radius:8px"><b>${esc(n.title)}</b><span class="xs muted">Updated ${esc(relD(n.updated))}</span></div>`).join('')||empty('No notes yet','Capture decisions and thinking for this project.')}</div>`;
+  else body=`<div class="grid2"><div class="stack">
+    <div class="card"><div class="ch"><span class="lbl">Upcoming tasks</span>${plusBtn('new-task','Task','data-project="'+p.id+'"').replace('class="btn"','class="btn sm"')}</div><div class="tl">${open.slice(0,6).map(t=>taskRow(t,{noProj:true})).join('')||empty('All caught up','No open tasks in this project.')}</div>${open.length>6?`<button class="btn ghost sm" data-act="go" data-id="project-${p.id}-tasks">See all ${open.length}</button>`:''}</div>
+    ${dn.length?`<div class="card"><div class="ch"><span class="lbl">Completed · ${dn.length}</span></div><div class="tl">${dn.slice(-4).reverse().map(t=>taskRow(t,{noProj:true})).join('')}</div></div>`:''}
+    <div class="card"><div class="ch"><span class="lbl">Project goals</span>${plusBtn('new-goal','Goal','data-project="'+p.id+'"').replace('class="btn"','class="btn sm"')}</div><div class="stack" style="gap:10px">${goals.map(g=>goalCard(g)).join('')||empty('No goals yet','Add one to track progress beyond tasks.')}</div></div>
+   </div><div class="stack">
+    <div class="card"><div class="ch"><span class="lbl">Milestones</span><button class="btn ghost sm" data-act="edit-project" data-id="${p.id}">Edit</button></div>${(p.milestones||[]).slice().sort((x,y)=>byDate(x.date,y.date)).map(m=>`<div class="cli" style="padding:5px 0"><button class="ck ${m.done?'on':''}" data-act="ms-toggle" data-id="${p.id}" data-mid="${m.id}" style="--c:${c}">${ic('check')}</button><span style="flex:1" class="${m.done?'muted':''}">${esc(m.title)}</span><span class="xs muted">${m.date?esc(dShort(m.date)):''}</span></div>`).join('')||'<div class="muted sm">No milestones. Use Edit to add some.</div>'}</div>
+    <div class="card"><div class="ch"><span class="lbl">Checklist</span></div>${(p.checklist||[]).map(x=>`<div class="cli" style="padding:5px 0"><button class="ck sq ${x.done?'on':''}" data-act="pcl-toggle" data-id="${p.id}" data-cid="${x.id}" style="--c:${c}">${ic('check')}</button><span class="${x.done?'muted':''}">${esc(x.t)}</span></div>`).join('')||'<div class="muted sm">No checklist items.</div>'}</div>
+    <div class="card"><div class="ch"><span class="lbl">Files & links</span></div>${(p.links||[]).map(l=>`<div style="padding:4px 0;display:flex;gap:8px;align-items:center">${ic('link')}${/^https?:\/\//i.test(l.url)?`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title||l.url)}</a>`:`<span>${esc(l.title||l.url)}</span>`}</div>`).join('')||'<div class="muted sm">No links yet.</div>'}</div>
+    <div class="card"><div class="ch"><span class="lbl">Coming up</span></div>${evs.slice(0,4).map(e=>`<div class="te" data-act="open-event" data-key="${e.key}" style="margin-bottom:6px"><div class="tm" style="width:62px">${esc(dShort(e.date))}</div><div class="bx" style="--c:${esc(e.color)}"><b>${esc(e.title)}</b></div></div>`).join('')||'<div class="muted sm">No events linked.</div>'}</div>
+   </div></div>`;
+  return `<div class="page" style="padding-top:24px"><div class="cover" style="--c:${c}"></div><div class="card" style="position:relative;padding:22px 24px"><div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap"><div style="flex:1;min-width:240px"><div class="lbl" style="display:flex;align-items:center;gap:8px">${a?`<a href="#area-${a.id}" style="text-decoration:none">${esc(a.name)}</a>`:'No area'} ${p.status!=='active'?'· '+(p.status==='completed'?'Completed':'Paused'):''}</div><h1 class="h1" style="font-size:44px;margin-top:6px">${esc(p.name)}</h1>${p.desc?`<div class="muted" style="margin-top:8px;max-width:60ch">${esc(p.desc)}</div>`:''}</div><div style="display:flex;gap:8px;align-items:center">${p.status!=='completed'?`<button class="btn" data-act="proj-complete" data-id="${p.id}">${ic('check')}Complete</button>`:`<button class="btn" data-act="proj-reopen" data-id="${p.id}">Reopen</button>`}<button class="btn" data-act="edit-project" data-id="${p.id}">Edit</button></div></div>
+   <div style="margin-top:18px;display:flex;align-items:center;gap:14px"><div style="flex:1">${barH(pg.frac,c)}</div><b class="tnum" style="font-weight:500">${Math.round(pg.frac*100)}%</b><span class="muted sm">${pg.done} of ${pg.total} tasks${p.deadline?' · due '+esc(dShort(p.deadline)):''}</span></div></div>
+   <div class="tabs2">${tabs.map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="go" data-id="project-${p.id}${k==='overview'?'':'-'+k}">${l}</button>`).join('')}</div>${body}</div>`;
+}
+
+export { viewProjects, projCard, goalCard, viewProject };
