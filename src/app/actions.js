@@ -24,7 +24,7 @@ const ACT={
   collapse(){UI.collapsed=!UI.collapsed;saveUI();render()},
   go(el){UI.drawer=false;go(ds(el).id)},
   'area-toggle'(el){UI.open[ds(el).id]=!UI.open[ds(el).id];saveUI();render()},
-  'area-menu'(el){const a=areaOf(ds(el).id);menu(el,[{l:'Customize',i:'palette',fn:()=>openArea(a)},{l:'New project here',i:'plus',fn:()=>openProject(null,{areaId:a.id})},{l:'Move up',i:'cl',fn:()=>moveArea(a.id,-1)},{l:'Move down',i:'cr',fn:()=>moveArea(a.id,1)},{sep:1},{l:'Delete area',i:'trash',dng:1,fn:()=>openArea(a)}])},
+  'area-menu'(el){const a=areaOf(ds(el).id);menu(el,[{l:'Personalizar',i:'palette',fn:()=>openArea(a)},{l:'Novo projeto aqui',i:'plus',fn:()=>openProject(null,{areaId:a.id})},{l:'Mover para cima',i:'cl',fn:()=>moveArea(a.id,-1)},{l:'Mover para baixo',i:'cr',fn:()=>moveArea(a.id,1)},{sep:1},{l:'Excluir área',i:'trash',dng:1,fn:()=>openArea(a)}])},
   'new-area'(){openArea(null)},
   'edit-area'(el){openArea(areaOf(ds(el).id))},
   'new-project'(el){openProject(null,{areaId:ds(el).id||ctxDefaults().areaId||''})},
@@ -39,37 +39,37 @@ const ACT={
   'open-event'(el){const o=findOcc(ds(el).key);if(o)openEvent(o)},
   'toggle-task'(el){toggleTask(ds(el).id);save()},
   'task-menu'(el){taskMenu(ds(el).id,el)},
-  'prio-today'(el){const k=today(),id=ds(el).id,arr=S.priorities[k]=S.priorities[k]||[];const i=arr.indexOf(id);if(i>=0)arr.splice(i,1);else if(arr.length>=3){toast('Three priorities is the limit for a day');return}else arr.push(id);save()},
+  'prio-today'(el){const k=today(),id=ds(el).id,arr=S.priorities[k]=S.priorities[k]||[];const i=arr.indexOf(id);if(i>=0)arr.splice(i,1);else if(arr.length>=3){toast('Três prioridades é o limite do dia');return}else arr.push(id);save()},
   'focus-go'(){FO.taskId=null;go('focus')},
   'focus-exit'(){go('today')},
   fmode(el){FO.mode=ds(el).id;FO.total=FO.left=+ds(el).m*60;FO.run=false;clearInterval(FO.iv);render()},
   ftoggle(){FO.run=!FO.run;if(FO.run){FO.last=Date.now();clearInterval(FO.iv);FO.iv=setInterval(tick,250)}else clearInterval(FO.iv);render()},
   freset(){FO.run=false;clearInterval(FO.iv);FO.left=FO.total;render()},
-  fdone(el){toggleTask(ds(el).id);FO.taskId=null;save();toast('Task completed')},
+  fdone(el){toggleTask(ds(el).id);FO.taskId=null;save();toast('Tarefa concluída')},
   fpick(el){FO.taskId=ds(el).id;render()},
   /* inbox */
   'capture-btn'(){const i=$('#cap-in');const k=$('#cap-kind').value;if(capture(i.value,k)){}},
-  'inbox-file'(el){const t=taskOf(ds(el).id);if(!t)return;t.status='todo';save();toast('Filed as a task')},
-  'inbox-task-menu'(el){const t=taskOf(ds(el).id);menu(el,[{l:'Open details',i:'note',fn:()=>openTask(t)},{l:'Convert to event',i:'calendar',fn:()=>{const sn=snapshot();delTask(t.id);S.events.push({id:uid(),title:t.title,desc:t.desc,date:today(),start:nextHalf(),end:hhmm(mins(nextHalf())+60),allDay:false,color:PALETTE[0],areaId:t.areaId,projectId:t.projectId,location:'',priority:0,rec:null,reminder:null,notes:'',taskIds:[],ex:null});save();undoable('Converted to event',sn)}},{l:'Archive',i:'inbox',fn:()=>{t.status='archived';save();toast('Archived')}},{l:'Delete',i:'trash',dng:1,fn:()=>{const sn=snapshot();delTask(t.id);save();undoable('Deleted',sn)}}])},
+  'inbox-file'(el){const t=taskOf(ds(el).id);if(!t)return;t.status='todo';save();toast('Virou tarefa')},
+  'inbox-task-menu'(el){const t=taskOf(ds(el).id);menu(el,[{l:'Abrir detalhes',i:'note',fn:()=>openTask(t)},{l:'Converter em evento',i:'calendar',fn:()=>{const sn=snapshot();delTask(t.id);S.events.push({id:uid(),title:t.title,desc:t.desc,date:today(),start:nextHalf(),end:hhmm(mins(nextHalf())+60),allDay:false,color:PALETTE[0],areaId:t.areaId,projectId:t.projectId,location:'',priority:0,rec:null,reminder:null,notes:'',taskIds:[],ex:null});save();undoable('Convertido em evento',sn)}},{l:'Arquivar',i:'inbox',fn:()=>{t.status='archived';save();toast('Arquivada')}},{l:'Excluir',i:'trash',dng:1,fn:()=>{const sn=snapshot();delTask(t.id);save();undoable('Excluído',sn)}}])},
   'inbox-to'(el){
     const it=S.inbox.find(x=>x.id===ds(el).id);if(!it)return;const to=ds(el).to;
     const done=()=>{S.inbox=S.inbox.filter(x=>x.id!==it.id)};
     const o={title:it.text,after:()=>{done();save()}};
     if(to==='task')openTask(null,o);else if(to==='event')openEvent(null,Object.assign(o,{date:today()}));else if(to==='note')openNote(null,o);else openProject(null,o);
   },
-  'inbox-arch'(el){const it=S.inbox.find(x=>x.id===ds(el).id);if(it){it.archived=true;save();toast('Archived')}},
-  'inbox-del'(el){const sn=snapshot();S.inbox=S.inbox.filter(x=>x.id!==ds(el).id);save();undoable('Deleted',sn)},
+  'inbox-arch'(el){const it=S.inbox.find(x=>x.id===ds(el).id);if(it){it.archived=true;save();toast('Arquivada')}},
+  'inbox-del'(el){const sn=snapshot();S.inbox=S.inbox.filter(x=>x.id!==ds(el).id);save();undoable('Excluído',sn)},
   /* tasks */
   tview(el){UI.tview=ds(el).id;saveUI();go('tasks-'+ds(el).id)},
   /* projects */
   'ms-toggle'(el){const p=projOf(ds(el).id),m=(p.milestones||[]).find(x=>x.id===ds(el).mid);if(m){m.done=!m.done;save()}},
   'pcl-toggle'(el){const p=projOf(ds(el).id),m=(p.checklist||[]).find(x=>x.id===ds(el).cid);if(m){m.done=!m.done;save()}},
-  'proj-complete'(el){const p=projOf(ds(el).id);p.status='completed';save();toast('Project completed')},
+  'proj-complete'(el){const p=projOf(ds(el).id);p.status='completed';save();toast('Projeto concluído')},
   'proj-reopen'(el){const p=projOf(ds(el).id);p.status='active';save()},
   pcal(el){UI.pcal=UI.pcal||{};const p=ds(el).id;UI.pcal[p]=addMonths(UI.pcal[p]||monthStart(today()),+ds(el).d);render()},
   /* goals */
   'goal-step'(el){const g=goalOf(ds(el).id);g.current=Math.max(0,(g.current||0)+(+ds(el).d)*(g.unit==='R$'?10:1));save()},
-  'goal-done'(el){const g=goalOf(ds(el).id);g.done=!g.done;save();if(g.done)toast('Goal reached')},
+  'goal-done'(el){const g=goalOf(ds(el).id);g.done=!g.done;save();if(g.done)toast('Meta alcançada')},
   'goal-cl'(el){const g=goalOf(ds(el).id),x=(g.checklist||[]).find(i=>i.id===ds(el).cid);if(x){x.done=!x.done;save()}},
   gfilter(el){UI.gfilter=ds(el).id;saveUI();render()},
   gnav(el){const s=ds(el).s,d=+ds(el).d,k=s==='week'?'gwCur':s==='year'?'gyCur':'gmCur',base=s==='week'?wkStart(today()):s==='year'?today().slice(0,4)+'-01-01':monthStart(today());UI[k]=d===0?null:addDelta(UI[k]||base,s,d);saveUI();render()},
@@ -83,8 +83,8 @@ const ACT={
   'cal-date'(el){datePop(el,UI.cal.cursor,d=>{if(d){UI.cal.cursor=d;saveUI();render()}})},
   'cal-panel'(){UI.panel=!UI.panel;saveUI();render()},
   'cal-filter'(el){
-    const items=S.areas.map(a=>`<label class="it"><input type="checkbox" data-hide="${a.id}" ${UI.hideArea.includes(a.id)?'':'checked'}><span class="dot" style="--c:${a.color}"></span>${esc(a.name)}</label>`).join('')+`<label class="it"><input type="checkbox" data-hide="none" ${UI.hideArea.includes('none')?'':'checked'}><span class="dot"></span>No area</label><hr><label class="it"><input type="checkbox" data-showhol ${UI.showHol!==false?'checked':''}>Feriados</label><label class="it"><input type="checkbox" data-showcom ${UI.showCommem?'checked':''}>Datas comemorativas</label><hr><label class="it"><input type="checkbox" data-showtasks ${UI.showTasks?'checked':''}>Show tasks in month view</label>`;
-    const r=el.getBoundingClientRect();openPop(`<div class="gl">Visible calendars</div>${items}`,r.left-120,r.bottom+4);
+    const items=S.areas.map(a=>`<label class="it"><input type="checkbox" data-hide="${a.id}" ${UI.hideArea.includes(a.id)?'':'checked'}><span class="dot" style="--c:${a.color}"></span>${esc(a.name)}</label>`).join('')+`<label class="it"><input type="checkbox" data-hide="none" ${UI.hideArea.includes('none')?'':'checked'}><span class="dot"></span>Sem área</label><hr><label class="it"><input type="checkbox" data-showhol ${UI.showHol!==false?'checked':''}>Feriados</label><label class="it"><input type="checkbox" data-showcom ${UI.showCommem?'checked':''}>Datas comemorativas</label><hr><label class="it"><input type="checkbox" data-showtasks ${UI.showTasks?'checked':''}>Show tasks in month view</label>`;
+    const r=el.getBoundingClientRect();openPop(`<div class="gl">Calendários visíveis</div>${items}`,r.left-120,r.bottom+4);
   },
   goday(el){UI.cal.cursor=ds(el).date;UI.cal.view='day';saveUI();render()},
   'goday-d'(el){UI.cal.cursor=ds(el).date;UI.cal.view='day';saveUI();go('calendar')},
@@ -98,7 +98,7 @@ const ACT={
   'carry-over'(el){
     const ws=ds(el).key,we=addDays(ws,6),nx=addDays(ws,7);let n=0;
     for(const t of S.tasks)if(isOpen(t)&&t.date>=ws&&t.date<=we){t.date=addDays(t.date,7);taskBlock(t);n++}
-    save();toast(n?`${n} task${n>1?'s':''} moved to next week`:'Nothing to carry over')
+    save();toast(n?`${n} tarefa${n>1?'s':''} movida${n>1?'s':''} para a próxima semana`:'Nada para levar adiante')
   },
   /* settings */
   theme(el){S.settings.theme=ds(el).id;save()},
@@ -106,31 +106,31 @@ const ACT={
   'ask-notify'(){askNotify()},
   export(){
     const json=JSON.stringify(S);
-    const box=$('#bk');box.innerHTML=`<textarea class="in" rows="5" readonly id="bk-t" aria-label="Backup">${esc(json)}</textarea><div style="margin-top:6px"><button class="btn sm" data-act="bk-copy">Copy to clipboard</button></div>`;$('#bk-t').select();
+    const box=$('#bk');box.innerHTML=`<textarea class="in" rows="5" readonly id="bk-t" aria-label="Backup">${esc(json)}</textarea><div style="margin-top:6px"><button class="btn sm" data-act="bk-copy">Copiar</button></div>`;$('#bk-t').select();
   },
-  'bk-copy'(){const t=$('#bk-t');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('Backup copied')).catch(()=>toast('Press Ctrl/Cmd+C to copy'))},
+  'bk-copy'(){const t=$('#bk-t');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('Backup copiado')).catch(()=>toast('Aperte Ctrl/Cmd+C para copiar'))},
   import(){
-    $('#bk').innerHTML=`<textarea class="in" rows="5" id="bk-t" placeholder="Paste a backup here" aria-label="Paste backup"></textarea><div style="margin-top:6px"><button class="btn sm pri" data-act="bk-restore">Restore</button></div>`;
+    $('#bk').innerHTML=`<textarea class="in" rows="5" id="bk-t" placeholder="Cole um backup aqui" aria-label="Colar backup"></textarea><div style="margin-top:6px"><button class="btn sm pri" data-act="bk-restore">Restaurar</button></div>`;
   },
   async 'bk-restore'(){
-    try{const o=JSON.parse($('#bk-t').value);if(!o||!Array.isArray(o.tasks))throw 0;const ok=await choose('Restore this backup?','It replaces what is in the planner now.',[{l:'Restore',v:true,cls:'pri'}]);if(!ok)return;setS(fix(o));save();toast('Backup restored')}catch(e){toast('That does not look like a Life OS backup')}
+    try{const o=JSON.parse($('#bk-t').value);if(!o||!Array.isArray(o.tasks))throw 0;const ok=await choose('Restaurar este backup?','Isso substitui o que está no planner agora.',[{l:'Restaurar',v:true,cls:'pri'}]);if(!ok)return;setS(fix(o));save();toast('Backup restaurado')}catch(e){toast('Isso não parece um backup do Planner')}
   },
   async 'clear-tasks'(){
-    const n=S.tasks.length;if(!n){toast('There are no tasks to delete');return}
-    const ok=await choose(`Delete all ${n} tasks?`,'Time blocks created from tasks go too. Events, projects and goals stay. You can undo right after.',[{l:'Delete all tasks',v:true,cls:'pri dng'}]);
+    const n=S.tasks.length;if(!n){toast('Não há tarefas para excluir');return}
+    const ok=await choose(`Excluir tudo ${n} tarefas?`,'Os blocos de horário criados a partir das tarefas também saem. Eventos, projetos e metas ficam. Dá para desfazer logo em seguida.',[{l:'Excluir todas as tarefas',v:true,cls:'pri dng'}]);
     if(!ok)return;const sn=snapshot();
     S.events=S.events.filter(e=>!e.fromTask);for(const e of S.events)e.taskIds=[];
-    S.tasks=[];S.priorities={};save();undoable(`${n} tasks deleted`,sn)
+    S.tasks=[];S.priorities={};save();undoable(`${n} tarefas excluídas`,sn)
   },
   async 'clear-all'(){
     const n=S.tasks.length+S.events.length+S.projects.length+S.goals.length+S.notes.length+S.inbox.length;
-    if(!n){toast('Everything is already empty');return}
-    const ok=await choose('Start from scratch?','This deletes all tasks, events, projects, goals, notes and Inbox items. Your life areas and settings stay. You can undo right after.',[{l:'Delete everything',v:true,cls:'pri dng'}]);
+    if(!n){toast('Já está tudo vazio');return}
+    const ok=await choose('Começar do zero?','Isso exclui todas as tarefas, eventos, projetos, metas, notas e itens da Entrada. Suas áreas da vida e configurações ficam. Dá para desfazer logo em seguida.',[{l:'Excluir tudo',v:true,cls:'pri dng'}]);
     if(!ok)return;const sn=snapshot();
     S.tasks=[];S.events=[];S.projects=[];S.goals=[];S.notes=[];S.inbox=[];S.priorities={};S.weekly={};S.monthly={};S.yearly={};UI.noteSel=null;
-    save();undoable('Planner cleared',sn)
+    save();undoable('Planner limpo',sn)
   },
-  async reset(){const ok=await choose('Reset to sample data?','All your areas, tasks, events and goals will be replaced with the starter set. This cannot be undone.',[{l:'Reset everything',v:true,cls:'pri dng'}]);if(!ok)return;setS(seed());delete S.fresh;UI.open={};save();toast('Back to the starter set')}
+  async reset(){const ok=await choose('Voltar aos dados de exemplo?','Todas as suas áreas, tarefas, eventos e metas serão substituídos pelos dados iniciais. Isso não pode ser desfeito.',[{l:'Restaurar tudo',v:true,cls:'pri dng'}]);if(!ok)return;setS(seed());delete S.fresh;UI.open={};save();toast('Voltar aos dados iniciais')}
 };
 function moveArea(id,d){const i=S.areas.findIndex(a=>a.id===id),j=i+d;if(j<0||j>=S.areas.length)return;const [a]=S.areas.splice(i,1);S.areas.splice(j,0,a);save()}
 

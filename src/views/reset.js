@@ -35,25 +35,25 @@ function viewReset() {
   const doneWeek = S.tasks.filter(t => t.status === 'done' && t.completed >= ws && t.completed <= we).length;
   const finished = !!(S.weekly[next] && S.weekly[next].resetAt);
 
-  const moveBtns = t => `<div class="rs-acts"><button class="btn sm" data-act="reset-move" data-id="${t.id}" data-to="today">Today</button><button class="btn sm" data-act="reset-move" data-id="${t.id}" data-to="next">Next week</button><button class="btn sm ghost" data-act="reset-move" data-id="${t.id}" data-to="backlog">Backlog</button></div>`;
+  const moveBtns = t => `<div class="rs-acts"><button class="btn sm" data-act="reset-move" data-id="${t.id}" data-to="today">Hoje</button><button class="btn sm" data-act="reset-move" data-id="${t.id}" data-to="next">Próxima semana</button><button class="btn sm ghost" data-act="reset-move" data-id="${t.id}" data-to="backlog">Backlog</button></div>`;
   const rowWithActs = t => `<div class="rs-row">${taskRow(t)}${moveBtns(t)}</div>`;
   const rf = (k, l) => `<div style="margin-bottom:10px"><label class="lbl" for="rr-${k}">${l}</label><textarea id="rr-${k}" class="in" rows="2" data-pnote="weekly-refl" data-key="${ws}" data-field="${k}" style="margin-top:4px">${esc((W.refl || {})[k] || '')}</textarea></div>`;
 
-  return `<div class="page" style="max-width:880px">${head('Weekly <em>reset</em>.', `Review ${esc(dShort(ws))} – ${esc(dShort(we))} and plan the week of ${esc(dShort(next))}. ${doneWeek} task${doneWeek === 1 ? '' : 's'} completed this week.`, `<a class="btn" href="#weekly">${ic('rows')}Weekly view</a>`)}
+  return `<div class="page" style="max-width:880px">${head('Revisão <em>semanal</em>.', `Revisar ${esc(dShort(ws))} – ${esc(dShort(we))} e planeje a semana de ${esc(dShort(next))}. ${doneWeek} tarefa${doneWeek === 1 ? '' : 's'} concluída${doneWeek === 1 ? '' : 's'} nesta semana.`, `<a class="btn" href="#weekly">${ic('rows')}Visão semanal</a>`)}
   <div class="stack">
-  ${step(1, 'Clear overdue tasks', od.length ? `${od.length} task${od.length > 1 ? 's' : ''} slipped. Move each one, or finish it.` : 'Nothing overdue. Lovely.',
-    od.length ? `<div class="tl">${od.map(rowWithActs).join('')}</div><div style="margin-top:10px"><button class="btn sm" data-act="reset-all" data-to="next">${ic('repeat')}Move all to next week</button></div>` : '', !od.length)}
-  ${step(2, 'Look at what is still open this week', thisWeekOpen.length ? 'Decide what still fits before the week ends.' : 'Everything planned for this week is handled.',
+  ${step(1, 'Resolver tarefas atrasadas', od.length ? `${od.length} tarefa${od.length > 1 ? 's' : ''} atrasaram. Mova ou conclua cada uma.` : 'Nada atrasado. Que ótimo.',
+    od.length ? `<div class="tl">${od.map(rowWithActs).join('')}</div><div style="margin-top:10px"><button class="btn sm" data-act="reset-all" data-to="next">${ic('repeat')}Mover todas para a próxima semana</button></div>` : '', !od.length)}
+  ${step(2, 'Veja o que ainda está aberto na semana', thisWeekOpen.length ? 'Decida o que ainda cabe antes da semana acabar.' : 'Tudo o que estava planejado para a semana foi resolvido.',
     thisWeekOpen.length ? `<div class="tl">${thisWeekOpen.map(rowWithActs).join('')}</div>` : '', !thisWeekOpen.length)}
-  ${step(3, 'Empty the inbox', inboxN ? `${inboxN} item${inboxN > 1 ? 's' : ''} waiting to be sorted.` : 'Inbox zero.',
-    inboxN ? `<a class="btn sm" href="#inbox">${ic('inbox')}Process inbox</a>` : '', !inboxN)}
-  ${step(4, 'Check this week’s goals', goals.length ? `${goals.filter(g => goalProg(g).complete).length} of ${goals.length} reached.` : 'No weekly goals were set.',
+  ${step(3, 'Esvazie a Entrada', inboxN ? `${inboxN} ${inboxN > 1 ? 'itens esperando' : 'item esperando'} organização.` : 'Entrada zerada.',
+    inboxN ? `<a class="btn sm" href="#inbox">${ic('inbox')}Processar Entrada</a>` : '', !inboxN)}
+  ${step(4, 'Confira as metas da semana', goals.length ? `${goals.filter(g => goalProg(g).complete).length} de ${goals.length} alcançadas.` : 'Nenhuma meta semanal foi definida.',
     goals.length ? `<div class="grid3" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">${goals.map(g => goalCard(g, { noPeriod: 1 })).join('')}</div>` : '', goals.length && goals.every(g => goalProg(g).complete))}
-  ${step(5, 'Reflect', 'A few honest lines are enough.', rf('well', 'What went well?') + rf('notdone', 'What didn’t get done, and why?') + rf('improve', 'What will I do differently?'), !!((W.refl || {}).well))}
-  ${step(6, 'Plan next week', `Week of ${esc(dShort(next))}.`, `<label class="lbl" for="rs-focus">Focus</label><input id="rs-focus" class="in" style="margin:4px 0 12px" data-pnote="weekly" data-key="${next}" data-field="focus" value="${esc(N.focus || '')}" placeholder="What is next week about?">
-    <div class="lbl" style="margin-bottom:6px">3 main priorities</div>${[0, 1, 2].map(i => `<div class="cli" style="margin-bottom:6px"><span class="lbl" style="width:14px">${i + 1}</span><input class="in" data-pnote="weekly-prio" data-key="${next}" data-i="${i}" value="${esc((N.priorities || [])[i] || '')}" placeholder="Priority ${i + 1}"></div>`).join('')}
-    ${backlog.length ? `<div class="lbl" style="margin:16px 0 6px">From the backlog</div><div class="tl">${backlog.slice(0, 8).map(t => `<div class="rs-row">${taskRow(t)}<div class="rs-acts"><button class="btn sm" data-act="reset-move" data-id="${t.id}" data-to="next">Plan for next week</button></div></div>`).join('')}</div>` : ''}`, !!N.focus)}
-  <div style="display:flex;justify-content:flex-end;gap:8px;align-items:center">${finished ? `<span class="muted sm">Reset done ${esc(dShort(S.weekly[next].resetAt))}</span>` : ''}<button class="btn pri" data-act="reset-finish">${ic('check')}${finished ? 'Done again' : 'Finish reset'}</button></div>
+  ${step(5, 'Reflita', 'Algumas linhas sinceras bastam.', rf('well', 'O que deu certo?') + rf('notdone', 'O que ficou para trás, e por quê?') + rf('improve', 'O que vou fazer diferente?'), !!((W.refl || {}).well))}
+  ${step(6, 'Planeje a próxima semana', `Semana de ${esc(dShort(next))}.`, `<label class="lbl" for="rs-focus">Foco</label><input id="rs-focus" class="in" style="margin:4px 0 12px" data-pnote="weekly" data-key="${next}" data-field="focus" value="${esc(N.focus || '')}" placeholder="Qual é o foco da próxima semana?">
+    <div class="lbl" style="margin-bottom:6px">3 main priorities</div>${[0, 1, 2].map(i => `<div class="cli" style="margin-bottom:6px"><span class="lbl" style="width:14px">${i + 1}</span><input class="in" data-pnote="weekly-prio" data-key="${next}" data-i="${i}" value="${esc((N.priorities || [])[i] || '')}" placeholder="Prioridade ${i + 1}"></div>`).join('')}
+    ${backlog.length ? `<div class="lbl" style="margin:16px 0 6px">Do backlog</div><div class="tl">${backlog.slice(0, 8).map(t => `<div class="rs-row">${taskRow(t)}<div class="rs-acts"><button class="btn sm" data-act="reset-move" data-id="${t.id}" data-to="next">Planejar para a próxima semana</button></div></div>`).join('')}</div>` : ''}`, !!N.focus)}
+  <div style="display:flex;justify-content:flex-end;gap:8px;align-items:center">${finished ? `<span class="muted sm">Revisão feita ${esc(dShort(S.weekly[next].resetAt))}</span>` : ''}<button class="btn pri" data-act="reset-finish">${ic('check')}${finished ? 'Concluir de novo' : 'Concluir revisão'}</button></div>
   </div></div>`;
 }
 
@@ -73,17 +73,17 @@ Object.assign(ACT, {
   'reset-move'(el) {
     const t = taskOf(ds(el).id); if (!t) return;
     moveTask(t, ds(el).to); save();
-    toast(ds(el).to === 'backlog' ? 'Moved to backlog' : ds(el).to === 'today' ? 'Moved to today' : 'Planned for next week');
+    toast(ds(el).to === 'backlog' ? 'Movida para o backlog' : ds(el).to === 'today' ? 'Movida para hoje' : 'Planejada para a próxima semana');
   },
   'reset-all'(el) {
     const od = S.tasks.filter(overdue);
     od.forEach(t => moveTask(t, ds(el).to)); save();
-    toast(`${od.length} task${od.length === 1 ? '' : 's'} moved to next week`);
+    toast(`${od.length} tarefa${od.length === 1 ? '' : 's'} movida${od.length === 1 ? '' : 's'} para a próxima semana`);
   },
   'reset-finish'() {
     const { next } = weeks();
     weekData(next).resetAt = today(); save();
-    toast('Weekly reset complete. Have a good week!');
+    toast('Revisão semanal concluída. Boa semana!');
     UI.wCur = next; location.hash = 'weekly';
   },
 });

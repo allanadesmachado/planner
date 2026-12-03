@@ -1,6 +1,6 @@
 # Planner
 
-Um planner pessoal completo: calendário, tarefas, projetos, áreas da vida, metas e notas, tudo conectado. Inspirado no Apple Calendar, Things 3 e Notion, com estética minimalista e editorial.
+Um planner pessoal completo, com a interface toda em português: calendário, tarefas, projetos, áreas da vida, metas e notas, tudo conectado. Inspirado no Apple Calendar, Things 3 e Notion, com estética minimalista e editorial.
 
 ## Como rodar
 
@@ -36,7 +36,7 @@ npm test
 - Cada alteração é salva na hora no navegador (localStorage), então o app abre instantaneamente e funciona offline.
 - Quando o servidor está rodando, as alterações também vão para o banco **SQLite** (`data/planner.db`). Ao abrir o app, a cópia mais recente vence, então os dados acompanham você entre dispositivos.
 - Se o app for hospedado como site estático (sem servidor), ele continua funcionando só com o armazenamento do navegador.
-- Em **Settings** dá para copiar um backup em JSON, restaurar, apagar tudo ou voltar aos dados de demonstração.
+- Em **Configurações** dá para copiar um backup em JSON, restaurar, apagar tudo ou voltar aos dados de demonstração.
 
 ### Banco de dados
 
@@ -56,17 +56,17 @@ Coleções: `areas`, `projects`, `tasks`, `events`, `goals`, `notes`, `inbox`.
 
 ## Funcionalidades
 
-- **Sidebar** fixa e recolhível: General (Today, Inbox, Calendar, Tasks, Notes), Planning (Daily, Weekly, Monthly, Yearly, Weekly reset), Goals (Overview, Weekly, Monthly, Annual, Life at a glance), My Life (áreas personalizáveis), Projects (All, Active, Completed), Settings, Appearance e Profile.
+- **Barra lateral** fixa e recolhível: Geral (Hoje, Entrada, Calendário, Tarefas, Notas), Planejamento (Diário, Semanal, Mensal, Anual, Revisão semanal), Metas (Visão geral, Semanais, Mensais, Anuais, Vida em resumo), Minha Vida (áreas personalizáveis), Projetos (Todos, Ativos, Concluídos), Configurações, Aparência e Perfil.
 - **Calendário** com visões diária, semanal, mensal e anual; indicador da hora atual; criar evento clicando num horário vazio; arrastar, mover entre dias e redimensionar eventos; feriados do Brasil.
 - **Eventos** com título, descrição, data, horário, cor, área, projeto, local, prioridade, recorrência e lembretes, num modal no estilo iOS com animação spring.
-- **Tarefas** com status, prioridade, vencimento, data e horário programados, duração, projeto, área, metas, tags, subtarefas, notas e recorrência. Visões Inbox, Today, Upcoming, Overdue, Completed, por projeto e por área. Arraste uma tarefa sem data para o calendário e ela vira um bloco de horário ligado à tarefa original.
+- **Tarefas** com status, prioridade, vencimento, data e horário programados, duração, projeto, área, metas, tags, subtarefas, notas e recorrência. Visões Entrada, Hoje, Próximas, Atrasadas, Concluídas, por projeto e por área. Arraste uma tarefa sem data para o calendário e ela vira um bloco de horário ligado à tarefa original.
 - **Projetos** com página própria (Overview, Tasks, Calendar, Notes), progresso automático, marcos, checklist e links.
 - **Áreas** com overview de projetos, tarefas, eventos e metas.
 - **Metas** por porcentagem, número, checklist ou concluído/não concluído, com progresso automático pelas tarefas vinculadas.
-- **Planejamento**: Today (saudação, timeline, três prioridades, progresso do dia), Weekly (foco, prioridades, reflexão), Monthly e Yearly (12 meses, planejamento trimestral).
-- **Weekly reset** guiado: limpar atrasadas, revisar a semana, esvaziar a inbox, checar metas, refletir e planejar a próxima semana.
-- **Life at a glance**: progresso de cada área da vida num só lugar.
-- **Quick Add** global (tecla `N`), **busca** global com filtros (`/` ou `K`), **Focus Mode** com timer (`F`), menus de contexto, toasts com desfazer e estados vazios.
+- **Planejamento**: Hoje (saudação, timeline, três prioridades, progresso do dia), Semanal (foco, prioridades, reflexão), Mensal e Anual (12 meses, planejamento trimestral).
+- **Revisão semanal** guiada: limpar atrasadas, revisar a semana, esvaziar a inbox, checar metas, refletir e planejar a próxima semana.
+- **Vida em resumo**: progresso de cada área da vida num só lugar.
+- **Adicionar** global (tecla `N`), **busca** global com filtros (`/` ou `K`), **Modo Foco** com timer (`F`), menus de contexto, toasts com desfazer e estados vazios.
 
 ## Estrutura
 

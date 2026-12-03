@@ -32,11 +32,11 @@ function valsToRec(v){
   }
 }
 const repFields=()=>[
-  {k:'rep',t:'sel',l:'Repeat',opts:()=>[['none','Never'],['daily','Every day'],['weekdays','Every weekday'],['weekly','Every week'],['days','Selected weekdays'],['monthly','Every month'],['yearly','Every year'],['custom','Custom…']]},
-  {k:'repDays',t:'multi',l:'On',opts:()=>orderedDays().map(d=>[d,WD3[d]]),num:true,show:v=>v.rep==='days'||(v.rep==='custom'&&v.repUnit==='weekly')},
-  {k:'repEvery',t:'num',l:'Every',min:1,show:v=>v.rep==='custom'},
-  {k:'repUnit',t:'sel',l:'Unit',opts:()=>[['daily','days'],['weekly','weeks'],['monthly','months']],show:v=>v.rep==='custom'},
-  {k:'repUntil',t:'date',l:'Ends',show:v=>v.rep!=='none'}
+  {k:'rep',t:'sel',l:'Repetir',opts:()=>[['none','Nunca'],['daily','Todo dia'],['weekdays','Todo dia útil'],['weekly','Toda semana'],['days','Dias selecionados'],['monthly','Todo mês'],['yearly','Todo ano'],['custom','Personalizar…']]},
+  {k:'repDays',t:'multi',l:'Em',opts:()=>orderedDays().map(d=>[d,WD3[d]]),num:true,show:v=>v.rep==='days'||(v.rep==='custom'&&v.repUnit==='weekly')},
+  {k:'repEvery',t:'num',l:'A cada',min:1,show:v=>v.rep==='custom'},
+  {k:'repUnit',t:'sel',l:'Unidade',opts:()=>[['daily','dias'],['weekly','semanas'],['monthly','meses']],show:v=>v.rep==='custom'},
+  {k:'repUntil',t:'date',l:'Termina',show:v=>v.rep!=='none'}
 ];
 
 
@@ -52,16 +52,16 @@ function fieldHTML(f,v){
     case 'num':c=`<input type="number" class="in" data-k="${f.k}" value="${val===''||val==null?'':val}" ${f.min!=null?`min="${f.min}"`:''} step="${f.step||1}" style="max-width:110px">`;break;
     case 'sel':c=`<select class="in" data-k="${f.k}">${optsHTML(f.opts(v),val)}</select>`;break;
     case 'tog':c=`<label class="tg"><input type="checkbox" data-k="${f.k}" ${val?'checked':''}><i></i></label>`;break;
-    case 'col':c=`<div class="sw" data-sw="${f.k}">${PALETTE.map((p,i)=>`<button type="button" class="swb ${String(val).toLowerCase()===p.toLowerCase()?'on':''}" style="--c:${p}" data-c="${p}" title="${PNAME[i]}"></button>`).join('')}<label class="swb custom ${PALETTE.some(p=>p.toLowerCase()===String(val).toLowerCase())?'':'on'}" style="--c:${esc(val)}" title="Custom color"><input type="color" data-k="${f.k}" value="${/^#[0-9a-f]{6}$/i.test(val)?val:'#E098AC'}"></label></div>`;break;
+    case 'col':c=`<div class="sw" data-sw="${f.k}">${PALETTE.map((p,i)=>`<button type="button" class="swb ${String(val).toLowerCase()===p.toLowerCase()?'on':''}" style="--c:${p}" data-c="${p}" title="${PNAME[i]}"></button>`).join('')}<label class="swb custom ${PALETTE.some(p=>p.toLowerCase()===String(val).toLowerCase())?'':'on'}" style="--c:${esc(val)}" title="Cor personalizada"><input type="color" data-k="${f.k}" value="${/^#[0-9a-f]{6}$/i.test(val)?val:'#E098AC'}"></label></div>`;break;
     case 'multi':case 'one':{
       const arr=f.t==='multi'?(val||[]):[val];
       c=`<div class="sw" style="justify-content:flex-start;gap:6px" data-mv="${f.k}">${f.opts(v).map(([ov,ol])=>`<button type="button" class="opt ${arr.map(String).includes(String(ov))?'on':''}" data-o="${esc(ov)}">${f.raw?ol:esc(ol)}</button>`).join('')}</div>`;break}
-    case 'cl':c=`<div class="cls">${(val||[]).map((x,i)=>`<div class="cli"><button type="button" class="ck sq ${x.done?'on':''}" data-clt="${i}">${ic('check')}</button><input class="bare" data-cli="${i}" value="${esc(x.t)}" placeholder="Item"><button type="button" class="ibtn" data-clr="${i}" style="width:24px;height:24px">${ic('x')}</button></div>`).join('')}<button type="button" class="mini" data-cla="1" style="align-self:flex-start">${ic('plus')} Add item</button></div>`;break;
-    case 'tags':c=`<div class="sw" style="justify-content:flex-start;gap:6px;align-items:center">${(val||[]).map((t,i)=>`<span class="chip">#${esc(t)}<button type="button" data-tgr="${i}" style="display:grid">${ic('x')}</button></span>`).join('')}<input class="bare" data-tgi="1" placeholder="Add tag…" style="width:110px;height:26px"></div>`;break;
-    case 'rows':c=`<div class="rws">${(val||[]).map((r,i)=>`<div class="rw">${f.cols.map(cc=>cc.t==='ck'?`<button type="button" class="ck ${r[cc.c]?'on':''}" data-rwt="${i}:${cc.c}">${ic('check')}</button>`:`<input class="in" type="${cc.t||'text'}" data-rw="${i}:${cc.c}" value="${esc(r[cc.c]||'')}" placeholder="${esc(cc.ph||'')}" style="${cc.w?'max-width:'+cc.w:''}">`).join('')}<button type="button" class="ibtn" data-rwr="${i}" style="width:26px;height:26px;flex:none">${ic('x')}</button></div>`).join('')}<button type="button" class="mini" data-rwa="1" style="align-self:flex-start">${ic('plus')} ${esc(f.add||'Add')}</button></div>`;break;
+    case 'cl':c=`<div class="cls">${(val||[]).map((x,i)=>`<div class="cli"><button type="button" class="ck sq ${x.done?'on':''}" data-clt="${i}">${ic('check')}</button><input class="bare" data-cli="${i}" value="${esc(x.t)}" placeholder="Item"><button type="button" class="ibtn" data-clr="${i}" style="width:24px;height:24px">${ic('x')}</button></div>`).join('')}<button type="button" class="mini" data-cla="1" style="align-self:flex-start">${ic('plus')} Adicionar item</button></div>`;break;
+    case 'tags':c=`<div class="sw" style="justify-content:flex-start;gap:6px;align-items:center">${(val||[]).map((t,i)=>`<span class="chip">#${esc(t)}<button type="button" data-tgr="${i}" style="display:grid">${ic('x')}</button></span>`).join('')}<input class="bare" data-tgi="1" placeholder="Adicionar tag…" style="width:110px;height:26px"></div>`;break;
+    case 'rows':c=`<div class="rws">${(val||[]).map((r,i)=>`<div class="rw">${f.cols.map(cc=>cc.t==='ck'?`<button type="button" class="ck ${r[cc.c]?'on':''}" data-rwt="${i}:${cc.c}">${ic('check')}</button>`:`<input class="in" type="${cc.t||'text'}" data-rw="${i}:${cc.c}" value="${esc(r[cc.c]||'')}" placeholder="${esc(cc.ph||'')}" style="${cc.w?'max-width:'+cc.w:''}">`).join('')}<button type="button" class="ibtn" data-rwr="${i}" style="width:26px;height:26px;flex:none">${ic('x')}</button></div>`).join('')}<button type="button" class="mini" data-rwa="1" style="align-self:flex-start">${ic('plus')} ${esc(f.add||'Adicionar')}</button></div>`;break;
     case 'tpick':{
       const sel=(val||[]).map(taskOf).filter(Boolean),rest=S.tasks.filter(t=>t.status!=='archived'&&!(val||[]).includes(t.id));
-      c=`<div class="cls">${sel.map(t=>`<div class="cli"><span class="ck sq ${t.status==='done'?'on':''}">${ic('check')}</span><span style="flex:1;min-width:0" class="${t.status==='done'?'muted':''}">${esc(t.title)}</span><button type="button" class="ibtn" data-tpr="${t.id}" style="width:24px;height:24px">${ic('x')}</button></div>`).join('')||'<span class="muted sm">No tasks linked yet.</span>'}<select class="in" data-tpa="1" style="background:var(--surface);border-color:var(--line2);margin-top:4px"><option value="">Link a task…</option>${rest.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join('')}</select></div>`;break}
+      c=`<div class="cls">${sel.map(t=>`<div class="cli"><span class="ck sq ${t.status==='done'?'on':''}">${ic('check')}</span><span style="flex:1;min-width:0" class="${t.status==='done'?'muted':''}">${esc(t.title)}</span><button type="button" class="ibtn" data-tpr="${t.id}" style="width:24px;height:24px">${ic('x')}</button></div>`).join('')||'<span class="muted sm">Nenhuma tarefa vinculada ainda.</span>'}<select class="in" data-tpa="1" style="background:var(--surface);border-color:var(--line2);margin-top:4px"><option value="">Vincular tarefa…</option>${rest.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join('')}</select></div>`;break}
     case 'html':c=f.html(v);break;
   }
   const stacked=f.col1||['area','cl','rows','tpick','multi','tags','one'].includes(f.t);
@@ -70,10 +70,10 @@ function fieldHTML(f,v){
 function openSheet(cfg){
   const v=cfg.vals,fields=cfg.groups.flat(),fmap={};fields.forEach(f=>fmap[f.k]=f);
   const tabs=cfg.tabs?`<div class="tabs">${cfg.tabs.items.map(([k,l])=>`<button type="button" data-tab="${k}" class="${k===cfg.tabs.cur?'on':''}">${esc(l)}</button>`).join('')}</div>`:'';
-  const html=`<div class="sheet ${cfg.wide?'wide':''}" role="dialog" aria-modal="true" aria-label="${esc(cfg.label||'Edit')}">
-    <div class="sh-h">${tabs}<div class="sh-t">${cfg.dot?`<span class="dot" style="--c:${esc(v[cfg.dot]||NEUTRAL)}"></span>`:''}<input id="sh-title" data-k="${cfg.titleKey||'title'}" value="${esc(v[cfg.titleKey||'title'])}" placeholder="${esc(cfg.ph||'Title')}" autocomplete="off"></div></div>
+  const html=`<div class="sheet ${cfg.wide?'wide':''}" role="dialog" aria-modal="true" aria-label="${esc(cfg.label||'Editar')}">
+    <div class="sh-h">${tabs}<div class="sh-t">${cfg.dot?`<span class="dot" style="--c:${esc(v[cfg.dot]||NEUTRAL)}"></span>`:''}<input id="sh-title" data-k="${cfg.titleKey||'title'}" value="${esc(v[cfg.titleKey||'title'])}" placeholder="${esc(cfg.ph||'Título')}" autocomplete="off"></div></div>
     <div class="sh-b">${cfg.groups.map(g=>`<div class="grp">${g.map(f=>fieldHTML(f,v)).join('')}</div>`).join('')}${cfg.foot||''}</div>
-    <div class="sh-f">${cfg.onDelete?`<button type="button" class="btn dng ghost" data-sh="del">${ic('trash')}Delete</button>`:''}<span class="sp"></span>${(cfg.extra||[]).map((x,i)=>`<button type="button" class="btn ${x.cls||''}" data-sx="${i}">${x.i?ic(x.i):''}${esc(x.l)}</button>`).join('')}<button type="button" class="btn" data-sh="cancel">Cancel</button><button type="button" class="btn pri" data-sh="save">${esc(cfg.saveLabel||'Save')}</button></div></div>`;
+    <div class="sh-f">${cfg.onDelete?`<button type="button" class="btn dng ghost" data-sh="del">${ic('trash')}Excluir</button>`:''}<span class="sp"></span>${(cfg.extra||[]).map((x,i)=>`<button type="button" class="btn ${x.cls||''}" data-sx="${i}">${x.i?ic(x.i):''}${esc(x.l)}</button>`).join('')}<button type="button" class="btn" data-sh="cancel">Cancelar</button><button type="button" class="btn pri" data-sh="save">${esc(cfg.saveLabel||'Salvar')}</button></div></div>`;
   const o=overlay(html);const root=o.el,sheet=$('.sheet',root);
   const api={close:()=>o.close(),vals:v,
     set(k,val){v[k]=val;const f=fmap[k],row=$(`[data-f="${k}"]`,root);if(f&&(f.t==='col'||f.t==='multi'||f.t==='one')){api.redraw(k)}else{const inp=row&&$('[data-k]',row);if(inp){if(inp.type==='checkbox')inp.checked=!!val;else inp.value=val==null?'':val}}refresh(k)},

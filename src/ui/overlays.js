@@ -44,17 +44,17 @@ function toast(msg,o){
   while(w.children.length>3)w.firstChild.remove();
 }
 const snapshot=()=>JSON.stringify(S);
-function undoable(msg,sn){toast(msg,{label:'Undo',fn:()=>{setS(JSON.parse(sn));save()},ms:6000})}
+function undoable(msg,sn){toast(msg,{label:'Desfazer',fn:()=>{setS(JSON.parse(sn));save()},ms:6000})}
 function choose(title,msg,choices){
   return new Promise(res=>{
-    const o=overlay(`<div class="sheet" style="width:min(420px,100%)"><div class="sh-h"><div class="h2">${esc(title)}</div>${msg?`<div class="muted">${esc(msg)}</div>`:''}</div><div class="sh-f" style="flex-wrap:wrap;border-top:0;padding-top:8px"><span class="sp"></span><button class="btn" data-v="">Cancel</button>${choices.map((c,i)=>`<button class="btn ${c.cls||''}" data-v="${i}">${esc(c.l)}</button>`).join('')}</div></div>`);
+    const o=overlay(`<div class="sheet" style="width:min(420px,100%)"><div class="sh-h"><div class="h2">${esc(title)}</div>${msg?`<div class="muted">${esc(msg)}</div>`:''}</div><div class="sh-f" style="flex-wrap:wrap;border-top:0;padding-top:8px"><span class="sp"></span><button class="btn" data-v="">Cancelar</button>${choices.map((c,i)=>`<button class="btn ${c.cls||''}" data-v="${i}">${esc(c.l)}</button>`).join('')}</div></div>`);
     let out=null;o.onclose=()=>res(out);
     o.el.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;out=b.dataset.v===''?null:choices[+b.dataset.v].v;o.close()});
     springIn($('.sheet',o.el),originNow());
   });
 }
-const confirmDel=(title,msg,label)=>choose(title,msg,[{l:label||'Delete',v:true,cls:'pri dng'}]);
-const SCOPE_CH=verb=>[{l:'Only this event',v:'this'},{l:'This and future events',v:'future'},{l:'All events',v:'all',cls:'pri'}];
+const confirmDel=(title,msg,label)=>choose(title,msg,[{l:label||'Excluir',v:true,cls:'pri dng'}]);
+const SCOPE_CH=verb=>[{l:'Só este evento',v:'this'},{l:'Este e os próximos',v:'future'},{l:'Todos os eventos',v:'all',cls:'pri'}];
 
 let popEl=null;
 function closePop(){if(popEl){popEl.remove();popEl=null}}
@@ -74,7 +74,7 @@ function menu(anchor,items){
 }
 function datePop(anchor,cur,fn){
   const r=anchor.getBoundingClientRect?anchor.getBoundingClientRect():{left:anchor.x,bottom:anchor.y};
-  const p=openPop(`<div class="gl">Pick a date</div><input type="date" class="in" value="${cur||today()}"><div style="display:flex;gap:6px;margin-top:6px"><button type="button" data-n="1" class="btn sm" style="width:auto">Today</button><button type="button" data-n="2" class="btn sm" style="width:auto">Clear</button></div>`,r.left,r.bottom+4);
+  const p=openPop(`<div class="gl">Escolha uma data</div><input type="date" class="in" value="${cur||today()}"><div style="display:flex;gap:6px;margin-top:6px"><button type="button" data-n="1" class="btn sm" style="width:auto">Hoje</button><button type="button" data-n="2" class="btn sm" style="width:auto">Limpar</button></div>`,r.left,r.bottom+4);
   const inp=$('input',p);inp.focus();
   inp.onchange=()=>{closePop();fn(inp.value)};
   p.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;closePop();fn(b.dataset.n==='1'?today():'')});

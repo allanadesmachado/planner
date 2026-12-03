@@ -49,7 +49,7 @@ setInterval(()=>{checkReminders();const nl=$('.nowl');if(nl)nl.style.top=(nowMin
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(route.name==='calendar')render()},150)});
 registerResetActions();
 loadState();
-document.body.insertAdjacentHTML('afterbegin','<div class="app" id="app"><aside class="sb" id="sb" aria-label="Sidebar"></aside><main class="main" id="main"></main></div><button class="fab" data-act="quick" aria-label="Quick add">'+ic('plus')+'</button><div class="toasts" id="toasts" role="status" aria-live="polite"></div>');
+document.body.insertAdjacentHTML('afterbegin','<div class="app" id="app"><aside class="sb" id="sb" aria-label="Barra lateral"></aside><main class="main" id="main"></main></div><button class="fab" data-act="quick" aria-label="Adicionar">'+ic('plus')+'</button><div class="toasts" id="toasts" role="status" aria-live="polite"></div>');
 render();
 setTimeout(checkReminders,1500);
 connect();

@@ -60,7 +60,7 @@ document.addEventListener('keydown',e=>{
     const proj=t.dataset.proj?projOf(t.dataset.proj):null,d=ctxDefaults();
     const view=route.name==='tasks'?route.view:'';
     S.tasks.push({id:uid(),title:v,desc:'',status:'todo',priority:0,due:'',date:view==='today'?today():'',start:'',end:'',areaId:proj?proj.areaId:(d.areaId||null),projectId:proj?proj.id:null,goalIds:[],tags:[],subtasks:[],notes:'',est:0,rec:null,created:today(),completed:'',eventId:null,reminder:null});
-    save();toast(proj?`Added to ${proj.name}`:'Task added');setTimeout(()=>{const n=$('[data-addtask]');if(n)n.focus()},30);
+    save();toast(proj?`Adicionado a ${proj.name}`:'Tarefa criada');setTimeout(()=>{const n=$('[data-addtask]');if(n)n.focus()},30);
   }
   if(e.key==='Enter'&&t.matches&&t.matches('[data-note="title"]')){e.preventDefault();t.blur()}
 });
@@ -101,7 +101,7 @@ document.addEventListener('input',e=>{
     else if(d.pnote==='monthly'){S.monthly[k]=S.monthly[k]||{focus:'',notes:''};S.monthly[k][d.field]=t.value}
     else if(d.pnote==='yearly-q'){S.yearly[k]=S.yearly[k]||{q:['','','','']};S.yearly[k].q[+d.i]=t.value}
     clearTimeout(noteTimer);noteTimer=setTimeout(()=>save(false),500);return}
-  if(d.set==='name'){S.settings.name=t.value;clearTimeout(noteTimer);noteTimer=setTimeout(()=>{save(false);const l=$('.sb-bot .nav:last-of-type .t');if(l)l.textContent=S.settings.name||'Profile'},400)}
+  if(d.set==='name'){S.settings.name=t.value;clearTimeout(noteTimer);noteTimer=setTimeout(()=>{save(false);const l=$('.sb-bot .nav:last-of-type .t');if(l)l.textContent=S.settings.name||'Perfil'},400)}
 });
 /* inline title edit: double click */
 document.addEventListener('dblclick',e=>{
@@ -119,7 +119,7 @@ document.addEventListener('contextmenu',e=>{
   const pt={x:e.clientX,y:e.clientY};
   if(c.dataset.ctx==='task')taskMenuAt(c.dataset.id,pt);
   else{const key=(c.dataset.ev||c.dataset.key);const o=findOcc(key);if(!o)return;
-    menu(pt,[{l:'Open',i:'note',fn:()=>openEvent(o)},{l:'Duplicate',i:'copy',fn:()=>dupEvent(o.master||o.id)},{sep:1},{l:'Delete',i:'trash',dng:1,fn:()=>deleteEventUI(o)}])}
+    menu(pt,[{l:'Abrir',i:'note',fn:()=>openEvent(o)},{l:'Duplicar',i:'copy',fn:()=>dupEvent(o.master||o.id)},{sep:1},{l:'Excluir',i:'trash',dng:1,fn:()=>deleteEventUI(o)}])}
 });
 function taskMenuAt(id,pt){taskMenu(id,pt)}
 

@@ -30,8 +30,8 @@ function glanceCards() {
     return `<a class="card gl-card" href="#area-${a.id}" style="--c:${esc(a.color)}">
       <div class="ch"><span class="gl-ic">${ic(a.icon || 'star')}</span>${ringH(s.score, Math.round(s.score * 100) + '%', a.color, 46)}</div>
       <div class="gl-name">${esc(a.name)}</div>
-      <div class="gl-meta"><span>${s.open} open task${s.open === 1 ? '' : 's'}</span><span>${s.active} active project${s.active === 1 ? '' : 's'}</span><span>${s.events} event${s.events === 1 ? '' : 's'} this week</span>${s.dueSoon ? `<span class="chip warn">${s.dueSoon} due soon</span>` : ''}</div>
-      <div class="gl-bars">${s.gp != null ? `<div class="xs muted">Goals</div>${barH(s.gp, a.color)}` : ''}${s.pp != null ? `<div class="xs muted">Projects</div>${barH(s.pp, a.color)}` : ''}</div>
+      <div class="gl-meta"><span>${s.open} tarefa${s.open === 1 ? '' : 's'} aberta${s.open === 1 ? '' : 's'}</span><span>${s.active} projeto${s.active === 1 ? '' : 's'} ativo${s.active === 1 ? '' : 's'}</span><span>${s.events} evento${s.events === 1 ? '' : 's'} na semana</span>${s.dueSoon ? `<span class="chip warn">${s.dueSoon} vencendo</span>` : ''}</div>
+      <div class="gl-bars">${s.gp != null ? `<div class="xs muted">Metas</div>${barH(s.gp, a.color)}` : ''}${s.pp != null ? `<div class="xs muted">Projetos</div>${barH(s.pp, a.color)}` : ''}</div>
     </a>`;
   }).join('');
 }
@@ -42,14 +42,14 @@ function viewGlance() {
   const open = S.tasks.filter(isOpen).length;
   const done = S.tasks.filter(t => t.status === 'done').length;
   const goalsReached = S.goals.filter(g => goalProg(g).complete).length;
-  return `<div class="page">${head('Life <em>at a glance</em>.', 'How every area of your life is moving right now.', `<a class="btn" href="#reset">${ic('repeat')}Weekly reset</a>`)}
+  return `<div class="page">${head('Vida <em>em resumo</em>.', 'Como cada área da sua vida está andando agora.', `<a class="btn" href="#reset">${ic('repeat')}Revisão semanal</a>`)}
   <div class="stats">
-    <div class="stat"><span class="lbl">Overall balance</span><b>${Math.round(avg * 100)}%</b></div>
-    <div class="stat"><span class="lbl">Open tasks</span><b>${open}</b></div>
-    <div class="stat"><span class="lbl">Tasks done</span><b>${done}</b></div>
-    <div class="stat"><span class="lbl">Goals reached</span><b>${goalsReached}/${S.goals.length}</b></div>
+    <div class="stat"><span class="lbl">Equilíbrio geral</span><b>${Math.round(avg * 100)}%</b></div>
+    <div class="stat"><span class="lbl">Tarefas abertas</span><b>${open}</b></div>
+    <div class="stat"><span class="lbl">Tarefas concluídas</span><b>${done}</b></div>
+    <div class="stat"><span class="lbl">Metas alcançadas</span><b>${goalsReached}/${S.goals.length}</b></div>
   </div>
-  <div class="grid3">${glanceCards() || '<div class="muted">Create a life area to see it here.</div>'}</div></div>`;
+  <div class="grid3">${glanceCards() || '<div class="muted">Crie uma área da vida para vê-la aqui.</div>'}</div></div>`;
 }
 
 export { viewGlance, glanceCards };

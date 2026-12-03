@@ -35,7 +35,7 @@ function applyTheme(){
   const r=document.documentElement;r.removeAttribute('data-theme');
   r.style.setProperty('--accent',S.settings.accent||ACCENTS[0]);
 }
-const greet=()=>{const h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening'};
+const greet=()=>{const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'};
 const chipProj=p=>p?`<span class="chip c" style="--c:${projColor(p)}"><span class="dot" style="--c:${projColor(p)};width:7px;height:7px"></span>${esc(p.name)}</span>`:'';
 const chipArea=a=>a?`<span class="chip c" style="--c:${a.color}">${esc(a.name)}</span>`:'';
 const ringH=(f,label,c,s)=>`<span class="ring" style="--p:${Math.round(f*100)};--c:${c||'var(--accent)'};--s:${s||44}px" data-l="${esc(label)}"></span>`;
@@ -57,28 +57,28 @@ function sidebarHTML(){
   const nToday=todayTasks(today()).filter(isOpen).length,nInbox=S.tasks.filter(t=>t.status==='inbox').length+S.inbox.filter(x=>!x.archived).length;
   const areas=S.areas.map(a=>{
     const open=!!UI.open[a.id],projs=S.projects.filter(p=>p.areaId===a.id&&p.status!=='completed');
-    return `<div class="arow" draggable="true" data-area="${a.id}" data-drop-area="${a.id}"><button class="tg ${open?'open':''}" data-act="area-toggle" data-id="${a.id}" aria-label="Expand">${ic('cr')}</button><a class="nav ${route.name==='area'&&route.id===a.id?'on':''}" href="#area-${a.id}" title="${esc(a.name)}"><span style="color:color-mix(in srgb,${a.color} 75%,var(--fg));display:flex">${ic(a.icon)}</span><span class="t">${esc(a.name)}</span></a><button class="mo" data-act="area-menu" data-id="${a.id}" aria-label="Area options">${ic('more')}</button></div>`+
-      (open?`<div class="subl">${projs.map(p=>`<a class="nav ${route.name==='project'&&route.id===p.id?'on':''}" href="#project-${p.id}" data-drop-project="${p.id}"><span class="dot" style="--c:${projColor(p)}"></span><span class="t">${esc(p.name)}</span></a>`).join('')}<button class="nav" data-act="new-project" data-id="${a.id}" style="color:var(--muted)">${ic('plus')}<span class="t">New project</span></button></div>`:'');
+    return `<div class="arow" draggable="true" data-area="${a.id}" data-drop-area="${a.id}"><button class="tg ${open?'open':''}" data-act="area-toggle" data-id="${a.id}" aria-label="Expandir">${ic('cr')}</button><a class="nav ${route.name==='area'&&route.id===a.id?'on':''}" href="#area-${a.id}" title="${esc(a.name)}"><span style="color:color-mix(in srgb,${a.color} 75%,var(--fg));display:flex">${ic(a.icon)}</span><span class="t">${esc(a.name)}</span></a><button class="mo" data-act="area-menu" data-id="${a.id}" aria-label="Opções da área">${ic('more')}</button></div>`+
+      (open?`<div class="subl">${projs.map(p=>`<a class="nav ${route.name==='project'&&route.id===p.id?'on':''}" href="#project-${p.id}" data-drop-project="${p.id}"><span class="dot" style="--c:${projColor(p)}"></span><span class="t">${esc(p.name)}</span></a>`).join('')}<button class="nav" data-act="new-project" data-id="${a.id}" style="color:var(--muted)">${ic('plus')}<span class="t">Novo projeto</span></button></div>`:'');
   }).join('');
   const noArea=S.projects.filter(p=>!p.areaId&&p.status!=='completed');
-  return `<div class="sb-top"><div class="logo"><i></i><b>Planner</b></div><button class="ibtn" data-act="collapse" title="Collapse sidebar" aria-label="Collapse sidebar">${ic('side')}</button></div>
-  <div class="sb-actions"><button class="qa" data-act="quick" title="Quick add (N)">${ic('plus')}<span>Quick add</span></button><button class="ibtn sb-search" data-act="search" title="Search (/)" aria-label="Search">${ic('search')}</button></div>
+  return `<div class="sb-top"><div class="logo"><i></i><b>Planner</b></div><button class="ibtn" data-act="collapse" title="Recolher barra lateral" aria-label="Recolher barra lateral">${ic('side')}</button></div>
+  <div class="sb-actions"><button class="qa" data-act="quick" title="Adicionar (N)">${ic('plus')}<span>Adicionar</span></button><button class="ibtn sb-search" data-act="search" title="Buscar (/)" aria-label="Buscar">${ic('search')}</button></div>
   <div class="sb-scroll">
-   <div class="sec"><span>General</span></div>
-   ${nav('today','sun','Today',nToday||'',{drop:'today'})}${nav('inbox','inbox','Inbox',nInbox||'',{drop:'inbox'})}${nav('calendar','calendar','Calendar')}${nav('tasks','list','Tasks')}${nav('notes','note','Notes')}
-   <div class="sec"><span>Planning</span></div>
-   ${nav('daily','clock','Daily')}${nav('weekly','rows','Weekly')}${nav('monthly','grid','Monthly')}${nav('yearly','layers','Yearly')}${nav('reset','repeat','Weekly reset')}
-   <div class="sec"><span>Goals</span></div>
-   ${nav('goals','target','Overview',null,{on:on('goals')})}${nav('goals-weekly','flag','Weekly',null,{on:on('goalsw')})}${nav('goals-monthly','flag','Monthly',null,{on:on('goalsm')})}${nav('goals-annual','star','Annual',null,{on:on('goalsy')})}${nav('glance','sparkle','Life at a glance')}
-   <div class="sec"><span>My Life</span><button class="ibtn" style="width:22px;height:22px" data-act="new-area" title="New area" aria-label="New area">${ic('plus')}</button></div>
+   <div class="sec"><span>Geral</span></div>
+   ${nav('today','sun','Hoje',nToday||'',{drop:'today'})}${nav('inbox','inbox','Entrada',nInbox||'',{drop:'inbox'})}${nav('calendar','calendar','Calendário')}${nav('tasks','list','Tarefas')}${nav('notes','note','Notas')}
+   <div class="sec"><span>Planejamento</span></div>
+   ${nav('daily','clock','Diário')}${nav('weekly','rows','Semanal')}${nav('monthly','grid','Mensal')}${nav('yearly','layers','Anual')}${nav('reset','repeat','Revisão semanal')}
+   <div class="sec"><span>Metas</span></div>
+   ${nav('goals','target','Visão geral',null,{on:on('goals')})}${nav('goals-weekly','flag','Semanais',null,{on:on('goalsw')})}${nav('goals-monthly','flag','Mensais',null,{on:on('goalsm')})}${nav('goals-annual','star','Anuais',null,{on:on('goalsy')})}${nav('glance','sparkle','Vida em resumo')}
+   <div class="sec"><span>Minha Vida</span><button class="ibtn" style="width:22px;height:22px" data-act="new-area" title="Nova área" aria-label="Nova área">${ic('plus')}</button></div>
    ${areas||'<div class="muted sm" style="padding:6px 10px">No areas yet.</div>'}
-   <div class="sec"><span>Projects</span></div>
-   ${nav('projects','folder','All projects',null,{on:route.name==='projects'&&route.filter==='all'?'on':''})}${nav('projects-active','folder','Active',null,{on:on('projects','active')})}${nav('projects-completed','check','Completed',null,{on:on('projects','completed')})}
+   <div class="sec"><span>Projetos</span></div>
+   ${nav('projects','folder','Todos os projetos',null,{on:route.name==='projects'&&route.filter==='all'?'on':''})}${nav('projects-active','folder','Ativos',null,{on:on('projects','active')})}${nav('projects-completed','check','Concluídos',null,{on:on('projects','completed')})}
    ${noArea.length?noArea.map(p=>`<a class="nav subl" href="#project-${p.id}" data-drop-project="${p.id}"><span class="dot" style="--c:${projColor(p)}"></span><span class="t">${esc(p.name)}</span></a>`).join(''):''}
   </div>
-  <div class="sb-bot">${nav('prefs','cog','Settings')}${nav('look','palette','Appearance')}${nav('me','user',S.settings.name||'Profile')}<div class="sync" id="syncl">${statusText()}</div></div>`;
+  <div class="sb-bot">${nav('prefs','cog','Configurações')}${nav('look','palette','Aparência')}${nav('me','user',S.settings.name||'Perfil')}<div class="sync" id="syncl">${statusText()}</div></div>`;
 }
-const mobileTop=()=>`<div class="mtop"><button class="ibtn" data-act="drawer" aria-label="Menu">${ic('rows')}</button><span style="flex:1"></span><button class="ibtn" data-act="search" aria-label="Search">${ic('search')}</button></div>`;
+const mobileTop=()=>`<div class="mtop"><button class="ibtn" data-act="drawer" aria-label="Menu">${ic('rows')}</button><span style="flex:1"></span><button class="ibtn" data-act="search" aria-label="Buscar">${ic('search')}</button></div>`;
 
 let lastKey='';
 function render(){
