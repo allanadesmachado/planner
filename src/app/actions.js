@@ -130,7 +130,7 @@ const ACT={
     S.tasks=[];S.events=[];S.projects=[];S.goals=[];S.notes=[];S.inbox=[];S.priorities={};S.weekly={};S.monthly={};S.yearly={};UI.noteSel=null;
     save();undoable('Planner limpo',sn)
   },
-  async reset(){const ok=await choose('Voltar aos dados de exemplo?','Todas as suas áreas, tarefas, eventos e metas serão substituídos pelos dados iniciais. Isso não pode ser desfeito.',[{l:'Restaurar tudo',v:true,cls:'pri dng'}]);if(!ok)return;setS(seed());delete S.fresh;UI.open={};save();toast('Voltar aos dados iniciais')}
+  async reset(){const ok=await choose('Recomeçar do zero?','Tudo será apagado e o planner volta a ter só as áreas padrão. Isso não pode ser desfeito.',[{l:'Apagar e recomeçar',v:true,cls:'pri dng'}]);if(!ok)return;setS(seed());delete S.fresh;UI.open={};save();toast('Planner recomeçado com as áreas padrão')}
 };
 function moveArea(id,d){const i=S.areas.findIndex(a=>a.id===id),j=i+d;if(j<0||j>=S.areas.length)return;const [a]=S.areas.splice(i,1);S.areas.splice(j,0,a);save()}
 
