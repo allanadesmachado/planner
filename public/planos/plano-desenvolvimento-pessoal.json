@@ -1,0 +1,838 @@
+{
+ "planner": "plano",
+ "version": 1,
+ "areas": [
+  {
+   "id": "areadev",
+   "name": "Desenvolvimento Pessoal",
+   "icon": "sparkle",
+   "color": "#FD8206",
+   "desc": "Leitura, hábitos e crescimento com intenção."
+  }
+ ],
+ "projects": [
+  {
+   "id": "projmed",
+   "areaId": "areadev",
+   "name": "Mindfulness e meditação",
+   "desc": "Meditar todos os dias, começando com 10 minutos, e levar a atenção plena para o dia a dia.",
+   "color": "#C7B5F4",
+   "status": "active",
+   "start": "2026-12-03",
+   "deadline": "",
+   "links": [],
+   "milestones": [
+    {
+     "id": "m48",
+     "title": "7 dias seguidos meditando",
+     "date": "2026-12-10",
+     "done": false
+    },
+    {
+     "id": "m49",
+     "title": "21 dias seguidos meditando",
+     "date": "2026-12-24",
+     "done": false
+    },
+    {
+     "id": "m50",
+     "title": "Passar para 15 minutos",
+     "date": "2027-01-04",
+     "done": false
+    }
+   ],
+   "checklist": [],
+   "created": "2026-12-03"
+  },
+  {
+   "id": "projler",
+   "areaId": "areadev",
+   "name": "Ler mais livros",
+   "desc": "Ler 20 minutos por dia e terminar um livro por mês.",
+   "color": "#FEC30B",
+   "status": "active",
+   "start": "2026-12-03",
+   "deadline": "",
+   "links": [],
+   "milestones": [
+    {
+     "id": "m51",
+     "title": "Livro de dezembro escolhido",
+     "date": "2026-12-03",
+     "done": false
+    },
+    {
+     "id": "m52",
+     "title": "Lista de leitura de 2027 pronta",
+     "date": "2026-12-06",
+     "done": false
+    },
+    {
+     "id": "m53",
+     "title": "Primeiro livro terminado",
+     "date": "2026-12-31",
+     "done": false
+    }
+   ],
+   "checklist": [],
+   "created": "2026-12-03"
+  },
+  {
+   "id": "projrd",
+   "areaId": "areadev",
+   "name": "Reservatório de Dopamina",
+   "desc": "Assistir às aulas da plataforma Reservatório de Dopamina com constância, às terças e quintas à noite, e aplicar o que aprender.",
+   "color": "#7DE5E6",
+   "status": "active",
+   "start": "2026-12-03",
+   "deadline": "",
+   "links": [],
+   "milestones": [
+    {
+     "id": "m54",
+     "title": "Aulas mapeadas e ritmo definido",
+     "date": "2026-12-03",
+     "done": false
+    },
+    {
+     "id": "m55",
+     "title": "Primeiro mês de aulas concluído",
+     "date": "2026-12-31",
+     "done": false
+    }
+   ],
+   "checklist": [],
+   "created": "2026-12-03"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "Meditar 10 minutos",
+   "desc": "Logo depois de acordar, antes do celular. Pode ser guiada.",
+   "status": "todo",
+   "priority": 2,
+   "due": "",
+   "date": "2026-12-04",
+   "start": "",
+   "end": "",
+   "areaId": "areadev",
+   "projectId": "projmed",
+   "goalIds": [
+    "goalmed"
+   ],
+   "tags": [
+    "mindfulness"
+   ],
+   "subtasks": [],
+   "notes": "",
+   "est": 10,
+   "rec": {
+    "freq": "daily",
+    "interval": 1
+   },
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t2",
+   "title": "Escolher um app ou guia de meditação",
+   "desc": "",
+   "status": "todo",
+   "priority": 1,
+   "due": "",
+   "date": "2026-12-04",
+   "start": "",
+   "end": "",
+   "areaId": "areadev",
+   "projectId": "projmed",
+   "goalIds": [],
+   "tags": [
+    "mindfulness"
+   ],
+   "subtasks": [
+    {
+     "id": "s3",
+     "t": "Testar 2 ou 3 opções (ex.: Insight Timer, Medito, meditações guiadas no YouTube)",
+     "done": false
+    },
+    {
+     "id": "s4",
+     "t": "Escolher uma e salvar 5 meditações curtas",
+     "done": false
+    },
+    {
+     "id": "s5",
+     "t": "Ativar o lembrete diário",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 20,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t6",
+   "title": "Preparar um cantinho para meditar",
+   "desc": "",
+   "status": "todo",
+   "priority": 1,
+   "due": "",
+   "date": "2026-12-06",
+   "start": "",
+   "end": "",
+   "areaId": "areadev",
+   "projectId": "projmed",
+   "goalIds": [],
+   "tags": [
+    "mindfulness"
+   ],
+   "subtasks": [
+    {
+     "id": "s7",
+     "t": "Almofada ou cadeira confortável",
+     "done": false
+    },
+    {
+     "id": "s8",
+     "t": "Lugar silencioso e com pouca luz",
+     "done": false
+    },
+    {
+     "id": "s9",
+     "t": "Fone de ouvido à mão",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 30,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t10",
+   "title": "Aprender o básico de mindfulness",
+   "desc": "",
+   "status": "todo",
+   "priority": 1,
+   "due": "",
+   "date": "2026-12-07",
+   "start": "",
+   "end": "",
+   "areaId": "areadev",
+   "projectId": "projmed",
+   "goalIds": [],
+   "tags": [
+    "mindfulness"
+   ],
+   "subtasks": [
+    {
+     "id": "s11",
+     "t": "Respiração consciente",
+     "done": false
+    },
+    {
+     "id": "s12",
+     "t": "Escaneamento corporal (body scan)",
+     "done": false
+    },
+    {
+     "id": "s13",
+     "t": "Atenção plena no dia a dia (comer, caminhar)",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 45,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t14",
+   "title": "Revisar como foi o mês de meditação",
+   "desc": "",
+   "status": "todo",
+   "priority": 1,
+   "due": "",
+   "date": "2026-12-31",
+   "start": "",
+   "end": "",
+   "areaId": "areadev",
+   "projectId": "projmed",
+   "goalIds": [],
+   "tags": [
+    "mindfulness"
+   ],
+   "subtasks": [
+    {
+     "id": "s15",
+     "t": "Quantos dias meditei?",
+     "done": false
+    },
+    {
+     "id": "s16",
+     "t": "O que atrapalhou?",
+     "done": false
+    },
+    {
+     "id": "s17",
+     "t": "Aumentar para 15 minutos em janeiro?",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 20,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t18",
+   "title": "Ler 20 minutos",
+   "desc": "Antes de dormir, com o celular fora do quarto.",
+   "status": "todo",
+   "priority": 2,
+   "due": "",
+   "date": "2026-12-03",
+   "start": "",
+   "end": "",
+   "areaId": "areadev",
+   "projectId": "projler",
+   "goalIds": [],
+   "tags": [
+    "leitura"
+   ],
+   "subtasks": [],
+   "notes": "",
+   "est": 20,
+   "rec": {
+    "freq": "daily",
+    "interval": 1
+   },
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t19",
+   "title": "Escolher o livro de dezembro",
+   "desc": "",
+   "status": "todo",
+   "priority": 1,
+   "due": "",
+   "date": "2026-12-03",
+   "start": "",
+   "end": "",
+   "areaId": "areadev",
+   "projectId": "projler",
+   "goalIds": [],
+   "tags": [
+    "leitura"
+   ],
+   "subtasks": [
+    {
+     "id": "s20",
+     "t": "Algo leve e que dê vontade de ler",
+     "done": false
+    },
+    {
+     "id": "s21",
+     "t": "Deixar o livro ao lado da cama",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 15,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t22",
+   "title": "Montar a lista de leitura de 2027",
+   "desc": "",
+   "status": "todo",
+   "priority": 1,
+   "due": "",
+   "date": "2026-12-06",
+   "start": "",
+   "end": "",
+   "areaId": "areadev",
+   "projectId": "projler",
+   "goalIds": [],
+   "tags": [
+    "leitura"
+   ],
+   "subtasks": [
+    {
+     "id": "s23",
+     "t": "12 livros (1 por mês)",
+     "done": false
+    },
+    {
+     "id": "s24",
+     "t": "Misturar ficção e não ficção",
+     "done": false
+    },
+    {
+     "id": "s25",
+     "t": "Anotar na nota \"Lista de leitura\"",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 45,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t26",
+   "title": "Registrar o primeiro livro terminado",
+   "desc": "Anote na nota de leitura o que você mais gostou e atualize a meta anual.",
+   "status": "todo",
+   "priority": 1,
+   "due": "",
+   "date": "2026-12-31",
+   "start": "",
+   "end": "",
+   "areaId": "areadev",
+   "projectId": "projler",
+   "goalIds": [],
+   "tags": [
+    "leitura"
+   ],
+   "subtasks": [],
+   "notes": "",
+   "est": 15,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t27",
+   "title": "Assistir aula do Reservatório de Dopamina",
+   "desc": "",
+   "status": "todo",
+   "priority": 2,
+   "due": "",
+   "date": "2026-12-03",
+   "start": "",
+   "end": "",
+   "areaId": "areadev",
+   "projectId": "projrd",
+   "goalIds": [
+    "goalaulas"
+   ],
+   "tags": [
+    "curso"
+   ],
+   "subtasks": [
+    {
+     "id": "s28",
+     "t": "Assistir a aula",
+     "done": false
+    },
+    {
+     "id": "s29",
+     "t": "Anotar 3 aprendizados na nota do curso",
+     "done": false
+    },
+    {
+     "id": "s30",
+     "t": "Escolher 1 coisa para aplicar na semana",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 60,
+   "rec": {
+    "freq": "weekly",
+    "interval": 1,
+    "days": [
+     2,
+     4
+    ]
+   },
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t31",
+   "title": "Mapear as aulas da plataforma",
+   "desc": "",
+   "status": "todo",
+   "priority": 2,
+   "due": "",
+   "date": "2026-12-03",
+   "start": "",
+   "end": "",
+   "areaId": "areadev",
+   "projectId": "projrd",
+   "goalIds": [],
+   "tags": [
+    "curso"
+   ],
+   "subtasks": [
+    {
+     "id": "s32",
+     "t": "Entrar na plataforma e confirmar o acesso",
+     "done": false
+    },
+    {
+     "id": "s33",
+     "t": "Contar módulos e aulas",
+     "done": false
+    },
+    {
+     "id": "s34",
+     "t": "Definir a ordem e quantas aulas por semana",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 30,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t35",
+   "title": "Revisar os aprendizados do mês",
+   "desc": "",
+   "status": "todo",
+   "priority": 1,
+   "due": "",
+   "date": "2026-12-31",
+   "start": "",
+   "end": "",
+   "areaId": "areadev",
+   "projectId": "projrd",
+   "goalIds": [],
+   "tags": [
+    "curso"
+   ],
+   "subtasks": [
+    {
+     "id": "s36",
+     "t": "Reler as anotações",
+     "done": false
+    },
+    {
+     "id": "s37",
+     "t": "O que já mudou na rotina?",
+     "done": false
+    },
+    {
+     "id": "s38",
+     "t": "Ajustar o ritmo de aulas para janeiro",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 30,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t39",
+   "title": "Revisão semanal dos hábitos",
+   "desc": "Domingo à noite: meditação, leitura e aulas da semana.",
+   "status": "todo",
+   "priority": 1,
+   "due": "",
+   "date": "2026-12-06",
+   "start": "",
+   "end": "",
+   "areaId": "areadev",
+   "projectId": "projmed",
+   "goalIds": [],
+   "tags": [
+    "revisão"
+   ],
+   "subtasks": [
+    {
+     "id": "s40",
+     "t": "Quantos dias meditei?",
+     "done": false
+    },
+    {
+     "id": "s41",
+     "t": "Quantas páginas/minutos li?",
+     "done": false
+    },
+    {
+     "id": "s42",
+     "t": "Quantas aulas assisti?",
+     "done": false
+    },
+    {
+     "id": "s43",
+     "t": "Planejar a próxima semana",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 20,
+   "rec": {
+    "freq": "weekly",
+    "interval": 1,
+    "days": [
+     0
+    ]
+   },
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  }
+ ],
+ "events": [
+  {
+   "id": "e44",
+   "title": "Meditação",
+   "desc": "10 minutos + respirar com calma antes de começar o dia.",
+   "date": "2026-12-04",
+   "start": "07:00",
+   "end": "07:15",
+   "allDay": false,
+   "color": "#C7B5F4",
+   "areaId": "areadev",
+   "projectId": "projmed",
+   "location": "",
+   "priority": 0,
+   "rec": {
+    "freq": "daily",
+    "interval": 1
+   },
+   "reminder": 5,
+   "notes": "",
+   "taskIds": [],
+   "ex": null
+  },
+  {
+   "id": "e45",
+   "title": "Aula · Reservatório de Dopamina",
+   "desc": "",
+   "date": "2026-12-03",
+   "start": "20:00",
+   "end": "21:00",
+   "allDay": false,
+   "color": "#7DE5E6",
+   "areaId": "areadev",
+   "projectId": "projrd",
+   "location": "",
+   "priority": 0,
+   "rec": {
+    "freq": "weekly",
+    "interval": 1,
+    "days": [
+     2,
+     4
+    ]
+   },
+   "reminder": 10,
+   "notes": "",
+   "taskIds": [],
+   "ex": null
+  },
+  {
+   "id": "e46",
+   "title": "Leitura",
+   "desc": "Celular fora do quarto.",
+   "date": "2026-12-03",
+   "start": "21:30",
+   "end": "22:00",
+   "allDay": false,
+   "color": "#FEC30B",
+   "areaId": "areadev",
+   "projectId": "projler",
+   "location": "",
+   "priority": 0,
+   "rec": {
+    "freq": "daily",
+    "interval": 1
+   },
+   "reminder": 5,
+   "notes": "",
+   "taskIds": [],
+   "ex": null
+  },
+  {
+   "id": "e47",
+   "title": "Revisão semanal dos hábitos",
+   "desc": "",
+   "date": "2026-12-06",
+   "start": "19:00",
+   "end": "19:30",
+   "allDay": false,
+   "color": "#90E696",
+   "areaId": "areadev",
+   "projectId": "projmed",
+   "location": "",
+   "priority": 0,
+   "rec": {
+    "freq": "weekly",
+    "interval": 1,
+    "days": [
+     0
+    ]
+   },
+   "reminder": 5,
+   "notes": "",
+   "taskIds": [],
+   "ex": null
+  }
+ ],
+ "goals": [
+  {
+   "id": "goalmed",
+   "title": "Meditar 20 dias em dezembro",
+   "desc": "Conta sozinha a cada \"Meditar 10 minutos\" concluída.",
+   "type": "numeric",
+   "scope": "month",
+   "period": "2026-12",
+   "target": 20,
+   "unit": "dias",
+   "current": 0,
+   "value": 0,
+   "auto": true,
+   "checklist": [],
+   "done": false,
+   "deadline": "2026-12-31",
+   "areaId": "areadev",
+   "projectId": "projmed",
+   "parentId": null
+  },
+  {
+   "id": "goalaulas",
+   "title": "Assistir 8 aulas em dezembro",
+   "desc": "Conta sozinha a cada aula concluída.",
+   "type": "numeric",
+   "scope": "month",
+   "period": "2026-12",
+   "target": 8,
+   "unit": "aulas",
+   "current": 0,
+   "value": 0,
+   "auto": true,
+   "checklist": [],
+   "done": false,
+   "deadline": "2026-12-31",
+   "areaId": "areadev",
+   "projectId": "projrd",
+   "parentId": null
+  },
+  {
+   "id": "goalliv",
+   "title": "Terminar 1 livro em dezembro",
+   "desc": "",
+   "type": "numeric",
+   "scope": "month",
+   "period": "2026-12",
+   "target": 1,
+   "unit": "livros",
+   "current": 0,
+   "value": 0,
+   "auto": false,
+   "checklist": [],
+   "done": false,
+   "deadline": "2026-12-31",
+   "areaId": "areadev",
+   "projectId": "projler",
+   "parentId": null
+  },
+  {
+   "id": "goalano",
+   "title": "Ler 12 livros em 2027",
+   "desc": "Atualize o número a cada livro terminado.",
+   "type": "numeric",
+   "scope": "year",
+   "period": "2027",
+   "target": 12,
+   "unit": "livros",
+   "current": 0,
+   "value": 0,
+   "auto": false,
+   "checklist": [],
+   "done": false,
+   "deadline": "2027-12-31",
+   "areaId": "areadev",
+   "projectId": "projler",
+   "parentId": null
+  }
+ ],
+ "notes": [
+  {
+   "id": "n56",
+   "title": "Plano de desenvolvimento pessoal",
+   "tags": [
+    "hábitos"
+   ],
+   "created": "2026-12-03",
+   "updated": "2026-12-03",
+   "areaId": "areadev",
+   "projectId": null,
+   "goalId": null,
+   "eventId": null,
+   "body": "# Desenvolvimento pessoal\n\n## Rotina\n- **07:00:** meditação (10 min).\n- **Terças e quintas, 20:00:** aula do Reservatório de Dopamina.\n- **Todo dia, 21:30:** leitura (20 min, celular fora do quarto).\n- **Domingo, 19:00:** revisão semanal dos hábitos.\n\n## Metas\n- Meditar 20 dias em dezembro.\n- Assistir 8 aulas em dezembro.\n- Terminar 1 livro em dezembro e ler 12 livros em 2027.\n\n## Dicas\n- Começar pequeno e não pular dois dias seguidos.\n- Se perder o horário, faça a versão mínima: 3 minutos de respiração, 5 páginas, metade da aula."
+  },
+  {
+   "id": "n57",
+   "title": "Lista de leitura",
+   "tags": [
+    "leitura"
+   ],
+   "created": "2026-12-03",
+   "updated": "2026-12-03",
+   "areaId": "areadev",
+   "projectId": "projler",
+   "goalId": null,
+   "eventId": null,
+   "body": "# Lista de leitura\n\n## Lendo agora\n- \n\n## Próximos\n1. \n2. \n3. \n\n## Lidos\n| Livro | Terminei em | O que ficou |\n|---|---|---|\n"
+  },
+  {
+   "id": "n58",
+   "title": "Aprendizados · Reservatório de Dopamina",
+   "tags": [
+    "curso"
+   ],
+   "created": "2026-12-03",
+   "updated": "2026-12-03",
+   "areaId": "areadev",
+   "projectId": "projrd",
+   "goalId": null,
+   "eventId": null,
+   "body": "# Reservatório de Dopamina\n\n## Aula 1\n- Aprendizado 1:\n- Aprendizado 2:\n- Aprendizado 3:\n- Vou aplicar:\n"
+  }
+ ],
+ "inbox": []
+}
