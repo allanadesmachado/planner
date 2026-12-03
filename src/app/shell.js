@@ -73,7 +73,7 @@ function sidebarHTML(){
    <div class="sec"><span>Metas</span></div>
    ${nav('goals','target','Visão geral',null,{on:on('goals')})}${nav('goals-weekly','flag','Semanais',null,{on:on('goalsw')})}${nav('goals-monthly','flag','Mensais',null,{on:on('goalsm')})}${nav('goals-annual','star','Anuais',null,{on:on('goalsy')})}${nav('glance','sparkle','Vida em resumo')}
    <div class="sec"><span>Minha Vida</span><button class="ibtn" style="width:22px;height:22px" data-act="new-area" title="Nova área" aria-label="Nova área">${ic('plus')}</button></div>
-   ${areas||'<div class="muted sm" style="padding:6px 10px">No areas yet.</div>'}
+   ${areas||'<div class="muted sm" style="padding:6px 10px">Nenhuma área ainda.</div>'}
    <div class="sec"><span>Projetos</span></div>
    ${nav('projects','folder','Todos os projetos',null,{on:route.name==='projects'&&route.filter==='all'?'on':''})}${nav('projects-active','folder','Ativos',null,{on:on('projects','active')})}${nav('projects-completed','check','Concluídos',null,{on:on('projects','completed')})}
    ${noArea.length?noArea.map(p=>`<a class="nav subl" href="#project-${p.id}" data-drop-project="${p.id}"><span class="dot" style="--c:${projColor(p)}"></span><span class="t">${esc(p.name)}</span></a>`).join(''):''}

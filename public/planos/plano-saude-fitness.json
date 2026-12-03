@@ -1,0 +1,1029 @@
+{
+ "planner": "plano",
+ "version": 1,
+ "areas": [
+  {
+   "id": "areafit",
+   "name": "Saúde & Fitness",
+   "icon": "dumbbell",
+   "color": "#90E696",
+   "desc": "Treino, alimentação e descanso."
+  }
+ ],
+ "projects": [
+  {
+   "id": "projcorrida",
+   "areaId": "areafit",
+   "name": "Corrida e meia maratona",
+   "desc": "Voltar a correr pelo menos 2 vezes por semana e completar uma meia maratona (21 km) em julho de 2027.",
+   "color": "#90E696",
+   "status": "active",
+   "start": "2026-12-03",
+   "deadline": "2027-07-31",
+   "links": [],
+   "milestones": [
+    {
+     "id": "m50",
+     "title": "Correr 30 min sem parar",
+     "date": "2026-12-31",
+     "done": false
+    },
+    {
+     "id": "m51",
+     "title": "5 km",
+     "date": "2027-01-31",
+     "done": false
+    },
+    {
+     "id": "m52",
+     "title": "8 km",
+     "date": "2027-02-28",
+     "done": false
+    },
+    {
+     "id": "m53",
+     "title": "10 km",
+     "date": "2027-03-31",
+     "done": false
+    },
+    {
+     "id": "m54",
+     "title": "12 km",
+     "date": "2027-04-30",
+     "done": false
+    },
+    {
+     "id": "m55",
+     "title": "15 km",
+     "date": "2027-05-31",
+     "done": false
+    },
+    {
+     "id": "m56",
+     "title": "18 km",
+     "date": "2027-06-30",
+     "done": false
+    },
+    {
+     "id": "m57",
+     "title": "Meia maratona: 21 km",
+     "date": "2027-07-18",
+     "done": false
+    }
+   ],
+   "checklist": [],
+   "created": "2026-12-03"
+  },
+  {
+   "id": "projmusc",
+   "areaId": "areafit",
+   "name": "Musculação",
+   "desc": "Dois treinos por semana (A/B) para força e para proteger as articulações na corrida.",
+   "color": "#80D2F9",
+   "status": "active",
+   "start": "2026-12-03",
+   "deadline": "",
+   "links": [],
+   "milestones": [
+    {
+     "id": "m58",
+     "title": "Ficha A/B pronta",
+     "date": "2026-12-07",
+     "done": false
+    },
+    {
+     "id": "m59",
+     "title": "4 semanas sem faltar",
+     "date": "2027-01-05",
+     "done": false
+    }
+   ],
+   "checklist": [],
+   "created": "2026-12-03"
+  },
+  {
+   "id": "projhyrox",
+   "areaId": "areafit",
+   "name": "Hyrox em casa",
+   "desc": "Treinar Hyrox em casa 3 vezes por semana (segunda, quarta e sexta).",
+   "color": "#FD8206",
+   "status": "active",
+   "start": "2026-12-03",
+   "deadline": "",
+   "links": [],
+   "milestones": [
+    {
+     "id": "m60",
+     "title": "Espaço e circuitos prontos",
+     "date": "2026-12-04",
+     "done": false
+    },
+    {
+     "id": "m61",
+     "title": "1 mês de Hyrox",
+     "date": "2027-01-04",
+     "done": false
+    }
+   ],
+   "checklist": [],
+   "created": "2026-12-03"
+  },
+  {
+   "id": "projpeso",
+   "areaId": "areafit",
+   "name": "Chegar a 58 kg",
+   "desc": "Chegar a 58 kg até o fim de janeiro de 2027 de forma saudável, com acompanhamento profissional.",
+   "color": "#FEA8BF",
+   "status": "active",
+   "start": "2026-12-03",
+   "deadline": "2027-01-31",
+   "links": [],
+   "milestones": [
+    {
+     "id": "m62",
+     "title": "Consulta com nutricionista",
+     "date": "2026-12-18",
+     "done": false
+    },
+    {
+     "id": "m63",
+     "title": "Revisão do progresso",
+     "date": "2027-01-04",
+     "done": false
+    },
+    {
+     "id": "m64",
+     "title": "58 kg",
+     "date": "2027-01-31",
+     "done": false
+    }
+   ],
+   "checklist": [],
+   "created": "2026-12-03"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "Check-up médico antes de voltar a treinar",
+   "desc": "Liberação para corrida, musculação e Hyrox.",
+   "status": "todo",
+   "priority": 3,
+   "due": "2026-12-15",
+   "date": "2026-12-07",
+   "start": "",
+   "end": "",
+   "areaId": "areafit",
+   "projectId": "projcorrida",
+   "goalIds": [],
+   "tags": [
+    "saúde"
+   ],
+   "subtasks": [
+    {
+     "id": "s2",
+     "t": "Marcar consulta",
+     "done": false
+    },
+    {
+     "id": "s3",
+     "t": "Exames de rotina",
+     "done": false
+    },
+    {
+     "id": "s4",
+     "t": "Perguntar sobre ritmo seguro de volta aos treinos",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 60,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t5",
+   "title": "Consulta com nutricionista",
+   "desc": "Para chegar aos 58 kg de forma saudável, sem dieta radical.",
+   "status": "todo",
+   "priority": 3,
+   "due": "2026-12-18",
+   "date": "2026-12-09",
+   "start": "",
+   "end": "",
+   "areaId": "areafit",
+   "projectId": "projpeso",
+   "goalIds": [],
+   "tags": [
+    "saúde"
+   ],
+   "subtasks": [
+    {
+     "id": "s6",
+     "t": "Marcar consulta",
+     "done": false
+    },
+    {
+     "id": "s7",
+     "t": "Levar peso atual e rotina de treinos",
+     "done": false
+    },
+    {
+     "id": "s8",
+     "t": "Definir um plano alimentar possível de seguir",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 60,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t9",
+   "title": "Corrida",
+   "desc": "Quinta: corrida leve. Sábado: corrida longa (aumente aos poucos, cerca de 10% por semana).",
+   "status": "todo",
+   "priority": 2,
+   "due": "",
+   "date": "2026-12-05",
+   "start": "",
+   "end": "",
+   "areaId": "areafit",
+   "projectId": "projcorrida",
+   "goalIds": [
+    "goalcorrida"
+   ],
+   "tags": [
+    "corrida"
+   ],
+   "subtasks": [
+    {
+     "id": "s10",
+     "t": "Aquecer 5 min caminhando",
+     "done": false
+    },
+    {
+     "id": "s11",
+     "t": "Correr no ritmo de conversa",
+     "done": false
+    },
+    {
+     "id": "s12",
+     "t": "Alongar 5 min",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 50,
+   "rec": {
+    "freq": "weekly",
+    "interval": 1,
+    "days": [
+     4,
+     6
+    ]
+   },
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t13",
+   "title": "Conferir o tênis e o equipamento de corrida",
+   "desc": "",
+   "status": "todo",
+   "priority": 1,
+   "due": "",
+   "date": "2026-12-04",
+   "start": "",
+   "end": "",
+   "areaId": "areafit",
+   "projectId": "projcorrida",
+   "goalIds": [],
+   "tags": [
+    "corrida"
+   ],
+   "subtasks": [
+    {
+     "id": "s14",
+     "t": "Tênis em bom estado (troque se passou de ~700 km)",
+     "done": false
+    },
+    {
+     "id": "s15",
+     "t": "Roupa e meias confortáveis",
+     "done": false
+    },
+    {
+     "id": "s16",
+     "t": "App ou relógio para registrar as corridas",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 30,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t17",
+   "title": "Escolher a meia maratona de julho",
+   "desc": "",
+   "status": "todo",
+   "priority": 2,
+   "due": "2027-01-31",
+   "date": "2027-01-10",
+   "start": "",
+   "end": "",
+   "areaId": "areafit",
+   "projectId": "projcorrida",
+   "goalIds": [],
+   "tags": [
+    "meia maratona"
+   ],
+   "subtasks": [
+    {
+     "id": "s18",
+     "t": "Pesquisar provas de 21 km em julho de 2027",
+     "done": false
+    },
+    {
+     "id": "s19",
+     "t": "Anotar data da prova e abertura das inscrições",
+     "done": false
+    },
+    {
+     "id": "s20",
+     "t": "Atualizar a data no evento \"Meia maratona\"",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 45,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t21",
+   "title": "Fazer a inscrição na meia maratona",
+   "desc": "Ajuste a data para quando as inscrições abrirem.",
+   "status": "todo",
+   "priority": 3,
+   "due": "2027-03-31",
+   "date": "2027-02-15",
+   "start": "",
+   "end": "",
+   "areaId": "areafit",
+   "projectId": "projcorrida",
+   "goalIds": [],
+   "tags": [
+    "meia maratona"
+   ],
+   "subtasks": [],
+   "notes": "",
+   "est": 20,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t22",
+   "title": "Musculação",
+   "desc": "Alterne treino A (inferiores + core) e treino B (superiores + core).",
+   "status": "todo",
+   "priority": 2,
+   "due": "",
+   "date": "2026-12-08",
+   "start": "",
+   "end": "",
+   "areaId": "areafit",
+   "projectId": "projmusc",
+   "goalIds": [
+    "goalmusc"
+   ],
+   "tags": [
+    "musculação"
+   ],
+   "subtasks": [
+    {
+     "id": "s23",
+     "t": "Aquecimento 5 min",
+     "done": false
+    },
+    {
+     "id": "s24",
+     "t": "Treino da ficha",
+     "done": false
+    },
+    {
+     "id": "s25",
+     "t": "Registrar cargas",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 50,
+   "rec": {
+    "freq": "weekly",
+    "interval": 1,
+    "days": [
+     2,
+     4
+    ]
+   },
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t26",
+   "title": "Montar a ficha de musculação A/B",
+   "desc": "De preferência com um educador físico.",
+   "status": "todo",
+   "priority": 2,
+   "due": "",
+   "date": "2026-12-07",
+   "start": "",
+   "end": "",
+   "areaId": "areafit",
+   "projectId": "projmusc",
+   "goalIds": [],
+   "tags": [
+    "musculação"
+   ],
+   "subtasks": [
+    {
+     "id": "s27",
+     "t": "Treino A: inferiores + core",
+     "done": false
+    },
+    {
+     "id": "s28",
+     "t": "Treino B: superiores + core",
+     "done": false
+    },
+    {
+     "id": "s29",
+     "t": "Cargas iniciais leves",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 45,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t30",
+   "title": "Hyrox em casa",
+   "desc": "Circuito em casa: corrida/pular corda + estações (burpee broad jump, lunges com peso, wall balls, remada ou farmer carry).",
+   "status": "todo",
+   "priority": 2,
+   "due": "",
+   "date": "2026-12-04",
+   "start": "",
+   "end": "",
+   "areaId": "areafit",
+   "projectId": "projhyrox",
+   "goalIds": [
+    "goalhyrox"
+   ],
+   "tags": [
+    "hyrox"
+   ],
+   "subtasks": [
+    {
+     "id": "s31",
+     "t": "Aquecimento 8 min",
+     "done": false
+    },
+    {
+     "id": "s32",
+     "t": "Circuito",
+     "done": false
+    },
+    {
+     "id": "s33",
+     "t": "Desaquecimento e alongamento",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 60,
+   "rec": {
+    "freq": "weekly",
+    "interval": 1,
+    "days": [
+     1,
+     3,
+     5
+    ]
+   },
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t34",
+   "title": "Montar o espaço de Hyrox em casa",
+   "desc": "",
+   "status": "todo",
+   "priority": 2,
+   "due": "",
+   "date": "2026-12-04",
+   "start": "",
+   "end": "",
+   "areaId": "areafit",
+   "projectId": "projhyrox",
+   "goalIds": [],
+   "tags": [
+    "hyrox"
+   ],
+   "subtasks": [
+    {
+     "id": "s35",
+     "t": "Kettlebell ou halteres",
+     "done": false
+    },
+    {
+     "id": "s36",
+     "t": "Corda de pular",
+     "done": false
+    },
+    {
+     "id": "s37",
+     "t": "Mochila com peso ou saco de areia (sandbag)",
+     "done": false
+    },
+    {
+     "id": "s38",
+     "t": "Bola de wall ball (ou adaptação)",
+     "done": false
+    },
+    {
+     "id": "s39",
+     "t": "Espaço livre e tapete",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 60,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t40",
+   "title": "Montar 3 circuitos de Hyrox (A, B, C)",
+   "desc": "Um para cada dia da semana, para não repetir sempre o mesmo.",
+   "status": "todo",
+   "priority": 1,
+   "due": "",
+   "date": "2026-12-04",
+   "start": "",
+   "end": "",
+   "areaId": "areafit",
+   "projectId": "projhyrox",
+   "goalIds": [],
+   "tags": [
+    "hyrox"
+   ],
+   "subtasks": [],
+   "notes": "",
+   "est": 45,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t41",
+   "title": "Pesagem semanal",
+   "desc": "Segunda de manhã, em jejum, mesma balança. Anote na nota \"Registro de peso\".",
+   "status": "todo",
+   "priority": 1,
+   "due": "",
+   "date": "2026-12-07",
+   "start": "",
+   "end": "",
+   "areaId": "areafit",
+   "projectId": "projpeso",
+   "goalIds": [],
+   "tags": [
+    "peso"
+   ],
+   "subtasks": [],
+   "notes": "",
+   "est": 5,
+   "rec": {
+    "freq": "weekly",
+    "interval": 1,
+    "days": [
+     1
+    ]
+   },
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t42",
+   "title": "Revisar o progresso do peso",
+   "desc": "Ver a tendência das pesagens e ajustar com a nutricionista se precisar.",
+   "status": "todo",
+   "priority": 1,
+   "due": "",
+   "date": "2027-01-04",
+   "start": "",
+   "end": "",
+   "areaId": "areafit",
+   "projectId": "projpeso",
+   "goalIds": [],
+   "tags": [
+    "peso"
+   ],
+   "subtasks": [],
+   "notes": "",
+   "est": 20,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t43",
+   "title": "Planejar as refeições da semana",
+   "desc": "Domingo: lista de compras e marmitas, seguindo o plano da nutricionista.",
+   "status": "todo",
+   "priority": 1,
+   "due": "",
+   "date": "2026-12-06",
+   "start": "",
+   "end": "",
+   "areaId": "areafit",
+   "projectId": "projpeso",
+   "goalIds": [],
+   "tags": [
+    "alimentação"
+   ],
+   "subtasks": [],
+   "notes": "",
+   "est": 30,
+   "rec": {
+    "freq": "weekly",
+    "interval": 1,
+    "days": [
+     0
+    ]
+   },
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  }
+ ],
+ "events": [
+  {
+   "id": "e44",
+   "title": "Corrida leve",
+   "desc": "",
+   "date": "2026-12-10",
+   "start": "07:20",
+   "end": "08:10",
+   "allDay": false,
+   "color": "#90E696",
+   "areaId": "areafit",
+   "projectId": "projcorrida",
+   "location": "",
+   "priority": 0,
+   "rec": {
+    "freq": "weekly",
+    "interval": 1,
+    "days": [
+     4
+    ]
+   },
+   "reminder": 15,
+   "notes": "",
+   "taskIds": [],
+   "ex": null
+  },
+  {
+   "id": "e45",
+   "title": "Corrida longa",
+   "desc": "O tempo aumenta aos poucos ao longo dos meses.",
+   "date": "2026-12-05",
+   "start": "08:00",
+   "end": "09:00",
+   "allDay": false,
+   "color": "#90E696",
+   "areaId": "areafit",
+   "projectId": "projcorrida",
+   "location": "",
+   "priority": 0,
+   "rec": {
+    "freq": "weekly",
+    "interval": 1,
+    "days": [
+     6
+    ]
+   },
+   "reminder": 15,
+   "notes": "",
+   "taskIds": [],
+   "ex": null
+  },
+  {
+   "id": "e46",
+   "title": "Musculação",
+   "desc": "Termina antes da aula das 20h.",
+   "date": "2026-12-08",
+   "start": "18:30",
+   "end": "19:20",
+   "allDay": false,
+   "color": "#80D2F9",
+   "areaId": "areafit",
+   "projectId": "projmusc",
+   "location": "",
+   "priority": 0,
+   "rec": {
+    "freq": "weekly",
+    "interval": 1,
+    "days": [
+     2,
+     4
+    ]
+   },
+   "reminder": 15,
+   "notes": "",
+   "taskIds": [],
+   "ex": null
+  },
+  {
+   "id": "e47",
+   "title": "Hyrox em casa",
+   "desc": "",
+   "date": "2026-12-04",
+   "start": "18:30",
+   "end": "19:30",
+   "allDay": false,
+   "color": "#FD8206",
+   "areaId": "areafit",
+   "projectId": "projhyrox",
+   "location": "",
+   "priority": 0,
+   "rec": {
+    "freq": "weekly",
+    "interval": 1,
+    "days": [
+     1,
+     3,
+     5
+    ]
+   },
+   "reminder": 15,
+   "notes": "",
+   "taskIds": [],
+   "ex": null
+  },
+  {
+   "id": "e48",
+   "title": "Descanso",
+   "desc": "Dia livre de treino. Caminhada leve ou alongamento, se quiser.",
+   "date": "2026-12-06",
+   "start": "",
+   "end": "",
+   "allDay": true,
+   "color": "#B4B4B4",
+   "areaId": "areafit",
+   "projectId": "projcorrida",
+   "location": "",
+   "priority": 0,
+   "rec": {
+    "freq": "weekly",
+    "interval": 1,
+    "days": [
+     0
+    ]
+   },
+   "reminder": 15,
+   "notes": "",
+   "taskIds": [],
+   "ex": null
+  },
+  {
+   "id": "e49",
+   "title": "Meia maratona (data a confirmar)",
+   "desc": "Data provisória: atualize quando escolher a prova.",
+   "date": "2027-07-18",
+   "start": "07:00",
+   "end": "10:00",
+   "allDay": false,
+   "color": "#F15780",
+   "areaId": "areafit",
+   "projectId": "projcorrida",
+   "location": "",
+   "priority": 4,
+   "rec": null,
+   "reminder": 1440,
+   "notes": "",
+   "taskIds": [],
+   "ex": null
+  }
+ ],
+ "goals": [
+  {
+   "id": "goalcorrida",
+   "title": "Correr 8 vezes em dezembro",
+   "desc": "Conta sozinha a cada corrida concluída.",
+   "type": "numeric",
+   "scope": "month",
+   "period": "2026-12",
+   "target": 8,
+   "unit": "corridas",
+   "current": 0,
+   "value": 0,
+   "auto": true,
+   "checklist": [],
+   "done": false,
+   "deadline": "2026-12-31",
+   "areaId": "areafit",
+   "projectId": "projcorrida",
+   "parentId": null
+  },
+  {
+   "id": "goalmusc",
+   "title": "Fazer 7 treinos de musculação em dezembro",
+   "desc": "",
+   "type": "numeric",
+   "scope": "month",
+   "period": "2026-12",
+   "target": 7,
+   "unit": "treinos",
+   "current": 0,
+   "value": 0,
+   "auto": true,
+   "checklist": [],
+   "done": false,
+   "deadline": "2026-12-31",
+   "areaId": "areafit",
+   "projectId": "projmusc",
+   "parentId": null
+  },
+  {
+   "id": "goalhyrox",
+   "title": "Fazer 11 treinos de Hyrox em dezembro",
+   "desc": "",
+   "type": "numeric",
+   "scope": "month",
+   "period": "2026-12",
+   "target": 11,
+   "unit": "treinos",
+   "current": 0,
+   "value": 0,
+   "auto": true,
+   "checklist": [],
+   "done": false,
+   "deadline": "2026-12-31",
+   "areaId": "areafit",
+   "projectId": "projhyrox",
+   "parentId": null
+  },
+  {
+   "id": "goalmeia",
+   "title": "Completar a meia maratona em julho",
+   "desc": "Marque cada distância quando conseguir correr sem parar.",
+   "type": "checklist",
+   "scope": "year",
+   "period": "2027",
+   "target": 0,
+   "unit": "",
+   "current": 0,
+   "value": 0,
+   "auto": false,
+   "checklist": [
+    {
+     "id": "c65",
+     "t": "30 minutos sem parar",
+     "done": false
+    },
+    {
+     "id": "c66",
+     "t": "5 km",
+     "done": false
+    },
+    {
+     "id": "c67",
+     "t": "8 km",
+     "done": false
+    },
+    {
+     "id": "c68",
+     "t": "10 km",
+     "done": false
+    },
+    {
+     "id": "c69",
+     "t": "12 km",
+     "done": false
+    },
+    {
+     "id": "c70",
+     "t": "15 km",
+     "done": false
+    },
+    {
+     "id": "c71",
+     "t": "18 km",
+     "done": false
+    },
+    {
+     "id": "c72",
+     "t": "21 km na prova",
+     "done": false
+    }
+   ],
+   "done": false,
+   "deadline": "2027-07-31",
+   "areaId": "areafit",
+   "projectId": "projcorrida",
+   "parentId": null
+  },
+  {
+   "id": "goalpeso",
+   "title": "Chegar a 58 kg até 31/01",
+   "desc": "Acompanhe a tendência na nota \"Registro de peso\". Com a nutricionista, ajuste a meta se precisar.",
+   "type": "binary",
+   "scope": "month",
+   "period": "2027-01",
+   "target": 0,
+   "unit": "",
+   "current": 0,
+   "value": 0,
+   "auto": false,
+   "checklist": [],
+   "done": false,
+   "deadline": "2027-01-31",
+   "areaId": "areafit",
+   "projectId": "projpeso",
+   "parentId": null
+  }
+ ],
+ "notes": [
+  {
+   "id": "n73",
+   "title": "Plano de saúde e fitness",
+   "tags": [
+    "treino"
+   ],
+   "created": "2026-12-03",
+   "updated": "2026-12-03",
+   "areaId": "areafit",
+   "projectId": null,
+   "goalId": null,
+   "eventId": null,
+   "body": "# Saúde & Fitness\n\n## Semana de treinos\n- **Segunda:** pesagem (manhã) e Hyrox em casa às 18h30.\n- **Terça:** musculação às 18h30 (antes da aula das 20h).\n- **Quarta:** Hyrox em casa às 18h30.\n- **Quinta:** corrida leve às 7h20 (depois da meditação) e musculação às 18h30.\n- **Sexta:** Hyrox em casa às 18h30.\n- **Sábado:** corrida longa às 8h.\n- **Domingo:** descanso e planejamento das refeições.\n\n## Progressão da corrida até a meia maratona\n| Mês | Objetivo da corrida longa |\n|---|---|\n| Dezembro | 30 min sem parar (alternando corrida e caminhada no início) |\n| Janeiro | 5 km |\n| Fevereiro | 8 km |\n| Março | 10 km |\n| Abril | 12 km |\n| Maio | 15 km |\n| Junho | 18 km (reduzir o volume nas 2 semanas antes da prova) |\n| Julho | 21 km, meia maratona |\n\n## Cuidados\n- Faça o check-up antes de começar e procure um educador físico para as fichas.\n- Para os 58 kg, o caminho é com nutricionista, sem dieta radical. Se a meta não for saudável no prazo, ajuste o prazo.\n- Dor diferente do cansaço normal é sinal para parar e procurar ajuda.\n- Se a semana apertar, priorize as 2 corridas e pelo menos 2 treinos de Hyrox."
+  },
+  {
+   "id": "n74",
+   "title": "Registro de peso",
+   "tags": [
+    "peso"
+   ],
+   "created": "2026-12-03",
+   "updated": "2026-12-03",
+   "areaId": "areafit",
+   "projectId": "projpeso",
+   "goalId": null,
+   "eventId": null,
+   "body": "# Registro de peso\n\nMeta: **58 kg até 31/01/2027**\n\n| Data | Peso (kg) | Observações |\n|---|---|---|\n| 07/12 | | |\n| 14/12 | | |\n| 21/12 | | |\n| 28/12 | | |\n| 04/01 | | |\n| 11/01 | | |\n| 18/01 | | |\n| 25/01 | | |\n| 31/01 | | |\n"
+  }
+ ],
+ "inbox": []
+}

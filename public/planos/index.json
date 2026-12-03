@@ -1,4 +1,17 @@
 [
-  { "file": "plano-lancamento-mauv.json", "title": "Plano de lançamento da MAUV", "desc": "Projeto em MAUV & Trabalho até 05/01/2027: 27 tarefas, 7 marcos, 7 eventos, 2 metas e 1 nota." },
-  { "file": "plano-desenvolvimento-pessoal.json", "title": "Plano de desenvolvimento pessoal", "desc": "Meditação e mindfulness, mais leitura e as aulas do Reservatório de Dopamina: 3 projetos, rotinas diárias e semanais, 4 eventos recorrentes, 4 metas e 3 notas." }
+  {
+    "file": "plano-lancamento-mauv.json",
+    "title": "Plano de lançamento da MAUV",
+    "desc": "Projeto em MAUV & Trabalho até 05/01/2027: 27 tarefas, 7 marcos, 7 eventos, 2 metas e 1 nota."
+  },
+  {
+    "file": "plano-desenvolvimento-pessoal.json",
+    "title": "Plano de desenvolvimento pessoal",
+    "desc": "Meditação e mindfulness, mais leitura e as aulas do Reservatório de Dopamina: 3 projetos, rotinas diárias e semanais, 4 eventos recorrentes, 4 metas e 3 notas."
+  },
+  {
+    "file": "plano-saude-fitness.json",
+    "title": "Plano de saúde e fitness",
+    "desc": "Corrida 2x por semana rumo à meia maratona de julho, musculação, Hyrox em casa 3x por semana e meta de 58 kg: 4 projetos, treinos recorrentes, 5 metas e 2 notas."
+  }
 ]

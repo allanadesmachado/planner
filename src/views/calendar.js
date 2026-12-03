@@ -92,7 +92,7 @@ function dayTasksSide(d){
   const L=S.tasks.filter(t=>isOpen(t)&&!t.start&&(t.date===d||t.due===d||(!t.date&&t.priority>=3))).slice(0,12);
   const un=S.tasks.filter(t=>isOpen(t)&&!t.start&&!L.includes(t)).sort((a,b)=>b.priority-a.priority).slice(0,10);
   const row=t=>`<div class="trow" draggable="true" data-dragtask="${t.id}" style="padding:7px 4px;cursor:grab"><span class="dot" style="--c:${taskColor(t)};margin-top:5px"></span><div class="tmain" data-act="edit-task" data-id="${t.id}"><div class="ttl sm">${esc(t.title)}</div><div class="xs muted">${t.est?fmtDur(t.est):'Sem estimativa'}</div></div></div>`;
-  return `<div class="cal-side"><div class="lbl" style="margin:4px 4px 6px">Tarefas para agendar</div><div class="xs muted" style="margin:0 4px 8px">Arraste uma tarefa para a grade para criar um bloco de horário.</div>${L.map(row).join('')||'<div class="muted xs" style="padding:4px">Nothing for this day.</div>'}${un.length?`<div class="lbl" style="margin:16px 4px 6px">Outras tarefas abertas</div>${un.map(row).join('')}`:''}</div>`;
+  return `<div class="cal-side"><div class="lbl" style="margin:4px 4px 6px">Tarefas para agendar</div><div class="xs muted" style="margin:0 4px 8px">Arraste uma tarefa para a grade para criar um bloco de horário.</div>${L.map(row).join('')||'<div class="muted xs" style="padding:4px">Nada para este dia.</div>'}${un.length?`<div class="lbl" style="margin:16px 4px 6px">Outras tarefas abertas</div>${un.map(row).join('')}`:''}</div>`;
 }
 function viewCalendar(){
   const v=UI.cal.view,cur=UI.cal.cursor;
