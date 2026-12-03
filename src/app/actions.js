@@ -1,4 +1,5 @@
 // actions
+import { mergeBackup } from '../data/merge.js';
 import { $, addDays, addMonths, esc, hhmm, mins, monthStart, today, uid, wkStart } from '../core/utils.js';
 import { ctxDefaults, nextHalf, openArea, openEvent, openGoal, openNote, openProject, openQuick, openTask } from '../ui/sheets.js';
 import { openSearch } from '../ui/search.js';
@@ -110,14 +111,21 @@ const ACT={
   },
   'bk-copy'(){const t=$('#bk-t');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('Backup copiado')).catch(()=>toast('Aperte Ctrl/Cmd+C para copiar'))},
   import(){
-    $('#bk').innerHTML=`<textarea class="in" rows="5" id="bk-t" placeholder="Cole um backup aqui" aria-label="Colar backup"></textarea><div style="margin-top:6px"><button class="btn sm pri" data-act="bk-restore">Restaurar</button></div>`;
+    $('#bk').innerHTML=`<textarea class="in" rows="5" id="bk-t" placeholder="Cole um backup ou um plano aqui" aria-label="Colar backup"></textarea><div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="btn sm">Escolher arquivo…<input type="file" accept=".json,application/json,text/plain" id="bk-file" style="display:none"></label><button class="btn sm pri" data-act="bk-restore">Importar</button></div>`;
+    const f=$('#bk-file');if(f)f.onchange=async()=>{const file=f.files&&f.files[0];if(!file)return;try{$('#bk-t').value=await file.text();toast('Arquivo carregado. Agora toque em Importar.')}catch(e){toast('Não foi possível ler o arquivo')}};
   },
   async 'bk-restore'(){
-    try{const o=JSON.parse($('#bk-t').value);if(!o||!Array.isArray(o.tasks))throw 0;const ok=await choose('Restaurar este backup?','Isso substitui o que está no planner agora.',[{l:'Restaurar',v:true,cls:'pri'}]);if(!ok)return;setS(fix(o));save();toast('Backup restaurado')}catch(e){toast('Isso não parece um backup do Planner')}
+    let o;try{o=JSON.parse($('#bk-t').value);if(!o||typeof o!=='object'||!['tasks','projects','events','goals','notes','areas'].some(k=>Array.isArray(o[k])))throw 0}catch(e){toast('Isso não parece um backup do Planner');return}
+    const how=await choose('Como importar?','Adicionar mantém tudo o que você já tem e acrescenta os itens do arquivo. Substituir apaga o planner atual e deixa só o conteúdo do arquivo.',[{l:'Adicionar ao que já existe',v:'merge',cls:'pri'},{l:'Substituir tudo',v:'replace',cls:'dng'}]);
+    if(!how)return;const sn=snapshot();
+    if(how==='replace'){setS(fix(o));save();undoable('Backup restaurado',sn);return}
+    const c=mergeBackup(o);save();
+    const parts=[[c.projects,'projeto','projetos'],[c.tasks,'tarefa','tarefas'],[c.events,'evento','eventos'],[c.goals,'meta','metas'],[c.notes,'nota','notas'],[c.areas,'área nova','áreas novas']].filter(x=>x[0]).map(([n,a,b])=>n+' '+(n===1?a:b));
+    undoable(parts.length?'Importado: '+parts.join(', '):'Nada novo para importar',sn);
   },
   async 'clear-tasks'(){
     const n=S.tasks.length;if(!n){toast('Não há tarefas para excluir');return}
-    const ok=await choose(`Excluir tudo ${n} tarefas?`,'Os blocos de horário criados a partir das tarefas também saem. Eventos, projetos e metas ficam. Dá para desfazer logo em seguida.',[{l:'Excluir todas as tarefas',v:true,cls:'pri dng'}]);
+    const ok=await choose(`Excluir as ${n} tarefas?`,'Os blocos de horário criados a partir das tarefas também saem. Eventos, projetos e metas ficam. Dá para desfazer logo em seguida.',[{l:'Excluir todas as tarefas',v:true,cls:'pri dng'}]);
     if(!ok)return;const sn=snapshot();
     S.events=S.events.filter(e=>!e.fromTask);for(const e of S.events)e.taskIds=[];
     S.tasks=[];S.priorities={};save();undoable(`${n} tarefas excluídas`,sn)

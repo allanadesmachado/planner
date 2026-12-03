@@ -42,7 +42,7 @@ npm test
 - Cada alteração é salva na hora no navegador (localStorage), então o app abre instantaneamente e funciona offline.
 - Quando o servidor está rodando, as alterações também vão para o banco **SQLite** (`data/planner.db`). Ao abrir o app, a cópia mais recente vence, então os dados acompanham você entre dispositivos.
 - Se o app for hospedado como site estático (sem servidor), ele continua funcionando só com o armazenamento do navegador.
-- Em **Configurações** dá para copiar um backup em JSON, restaurar, apagar tudo ou recomeçar só com as áreas padrão.
+- Em **Configurações** dá para copiar um backup em JSON, importar um arquivo (somando ao que já existe ou substituindo tudo), apagar tudo ou recomeçar só com as áreas padrão.
 
 ### Banco de dados
 
