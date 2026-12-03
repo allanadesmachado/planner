@@ -2,7 +2,7 @@
   "name": "planner",
   "private": true,
   "version": "1.0.0",
-  "description": "Planner — a personal planner with calendar, tasks, projects, life areas, goals and notes.",
+  "description": "Planner \u2014 a personal planner with calendar, tasks, projects, life areas, goals and notes.",
   "type": "module",
   "engines": {
     "node": ">=22.5"
@@ -14,7 +14,8 @@
     "build": "vite build",
     "start": "npm run build && npm run server",
     "preview": "vite preview",
-    "test": "node --no-warnings --test tests/*.test.js"
+    "test": "node --no-warnings --test tests/*.test.js",
+    "prebuild": "node -e \"require('fs').rmSync('assets',{recursive:true,force:true})\""
   },
   "devDependencies": {
     "concurrently": "^10.1.0",

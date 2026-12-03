@@ -2,6 +2,10 @@
 
 Um planner pessoal completo, com a interface toda em português: calendário, tarefas, projetos, áreas da vida, metas e notas, tudo conectado. Inspirado no Apple Calendar, Things 3 e Notion, com estética minimalista e editorial.
 
+## Usar online
+
+O app está publicado no GitHub Pages: **https://allanadesmachado.github.io/planner/**. Nessa versão os dados ficam salvos no navegador (localStorage). Use **Configurações › Copiar backup** para levar seus dados para outro lugar.
+
 ## Como rodar
 
 Requer **Node.js 22.5 ou mais recente** (o banco usa o SQLite embutido no Node, sem dependências nativas).
@@ -16,6 +20,8 @@ Para produção (um único servidor serve a API e o app compilado):
 ```bash
 npm start          # compila e abre em http://localhost:3001
 ```
+
+`npm run build` grava a versão compilada na raiz do repositório (`index.html` + `assets/`), que é o que o GitHub Pages publica a partir de **main / root**. Depois de mudar o código, rode o build e faça commit desses arquivos.
 
 Testes do banco de dados:
 
@@ -73,6 +79,7 @@ Coleções: `areas`, `projects`, `tasks`, `events`, `goals`, `notes`, `inbox`.
 ```
 server/            API HTTP + SQLite (sem frameworks)
 src/
+  index.html       página de entrada do Vite (desenvolvimento)
   core/            utilidades, ícones, constantes (paleta)
   data/            estado, sincronização, API, recorrência, relacionamentos, progresso
   ui/              overlays (modais, menus, toasts), motor de formulários, busca
@@ -80,6 +87,7 @@ src/
   app/             shell e roteador, ações, eventos globais, notificações
   styles/app.css   tema (paleta e tipografia)
 tests/             testes do banco
+index.html, assets/  versão compilada servida pelo GitHub Pages
 ```
 
 ## Identidade visual

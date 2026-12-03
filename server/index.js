@@ -16,7 +16,7 @@ import { openDb, readState, writeState, listCollection, getItem, COLLECTIONS } f
 const root = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3001);
 const DB_FILE = process.env.PLANNER_DB || path.join(root, '..', 'data', 'planner.db');
-const DIST = path.join(root, '..', 'dist');
+const DIST = path.join(root, '..'); // the build is written to the repository root (see vite.config.js)
 const MAX_BODY = 20 * 1024 * 1024;
 
 const db = openDb(DB_FILE);
@@ -64,8 +64,10 @@ async function handleApi(req, res, url) {
 
 function serveStatic(req, res, url) {
   let file = path.normalize(path.join(DIST, decodeURIComponent(url.pathname)));
-  if (!file.startsWith(DIST)) { res.writeHead(403); return res.end(); }
-  if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(DIST, 'index.html');
+  const rel = path.relative(DIST, file);
+  // Only the built front-end is public: index.html, favicon and assets/.
+  const allowed = rel === 'favicon.svg' || rel === 'index.html' || (rel.startsWith('assets' + path.sep) && !rel.includes('..'));
+  if (!allowed || !fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(DIST, 'index.html');
   if (!fs.existsSync(file)) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('Run "npm run build" first, or use "npm run dev".'); }
   res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(res);
