@@ -17,6 +17,22 @@ import { askNotify } from './notifications.js';
 
 const ds=el=>el.dataset;
 function addDelta(base,unit,n){return unit==='week'?addDays(base,7*n):unit==='month'?addMonths(base,n):unit==='year'?addMonths(base,12*n):addDays(base,n)}
+/** Accepts the pasted/loaded text of a backup, tolerating a BOM or stray text around the JSON. */
+function parseBackup(text){
+  let t=String(text||'').replace(/^\uFEFF/,'').trim();
+  if(t[0]!=='{'){const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a)t=t.slice(a,b+1)}
+  return JSON.parse(t);
+}
+async function importData(o,isPlan){
+    isPlan=isPlan||o.planner==='plano';
+    const how=await choose(isPlan?'Adicionar este plano?':'Como importar?',isPlan?'Os itens do plano entram no seu planner, nas áreas com o mesmo nome. Nada do que você já tem é apagado.':'Adicionar mantém tudo o que você já tem e acrescenta os itens do arquivo. Substituir apaga o planner atual e deixa só o conteúdo do arquivo.',(isPlan?[{l:'Adicionar',v:'merge',cls:'pri'}]:[{l:'Adicionar ao que já existe',v:'merge',cls:'pri'},{l:'Substituir tudo',v:'replace',cls:'dng'}]));
+    if(!how)return;const sn=snapshot();
+    if(how==='replace'){setS(fix(o));save();undoable('Backup restaurado',sn);return}
+    const c=mergeBackup(o);save();
+    const parts=[[c.projects,'projeto','projetos'],[c.tasks,'tarefa','tarefas'],[c.events,'evento','eventos'],[c.goals,'meta','metas'],[c.notes,'nota','notas'],[c.areas,'área nova','áreas novas']].filter(x=>x[0]).map(([n,a,b])=>n+' '+(n===1?a:b));
+    undoable(parts.length?'Importado: '+parts.join(', '):'Nada novo para importar',sn);
+  }
+
 const ACT={
   noop(){},
   quick(){openQuick('task')},
@@ -111,17 +127,15 @@ const ACT={
   },
   'bk-copy'(){const t=$('#bk-t');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('Backup copiado')).catch(()=>toast('Aperte Ctrl/Cmd+C para copiar'))},
   import(){
-    $('#bk').innerHTML=`<textarea class="in" rows="5" id="bk-t" placeholder="Cole um backup ou um plano aqui" aria-label="Colar backup"></textarea><div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="btn sm">Escolher arquivo…<input type="file" accept=".json,application/json,text/plain" id="bk-file" style="display:none"></label><button class="btn sm pri" data-act="bk-restore">Importar</button></div>`;
+    $('#bk').innerHTML=`<textarea class="in" rows="5" id="bk-t" placeholder="Cole um backup ou um plano aqui" aria-label="Colar backup"></textarea><div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="btn sm">Escolher arquivo…<input type="file" id="bk-file" style="display:none"></label><button class="btn sm pri" data-act="bk-restore">Importar</button></div>`;
     const f=$('#bk-file');if(f)f.onchange=async()=>{const file=f.files&&f.files[0];if(!file)return;try{$('#bk-t').value=await file.text();toast('Arquivo carregado. Agora toque em Importar.')}catch(e){toast('Não foi possível ler o arquivo')}};
   },
   async 'bk-restore'(){
-    let o;try{o=JSON.parse($('#bk-t').value);if(!o||typeof o!=='object'||!['tasks','projects','events','goals','notes','areas'].some(k=>Array.isArray(o[k])))throw 0}catch(e){toast('Isso não parece um backup do Planner');return}
-    const how=await choose('Como importar?','Adicionar mantém tudo o que você já tem e acrescenta os itens do arquivo. Substituir apaga o planner atual e deixa só o conteúdo do arquivo.',[{l:'Adicionar ao que já existe',v:'merge',cls:'pri'},{l:'Substituir tudo',v:'replace',cls:'dng'}]);
-    if(!how)return;const sn=snapshot();
-    if(how==='replace'){setS(fix(o));save();undoable('Backup restaurado',sn);return}
-    const c=mergeBackup(o);save();
-    const parts=[[c.projects,'projeto','projetos'],[c.tasks,'tarefa','tarefas'],[c.events,'evento','eventos'],[c.goals,'meta','metas'],[c.notes,'nota','notas'],[c.areas,'área nova','áreas novas']].filter(x=>x[0]).map(([n,a,b])=>n+' '+(n===1?a:b));
-    undoable(parts.length?'Importado: '+parts.join(', '):'Nada novo para importar',sn);
+    let o;try{o=parseBackup($('#bk-t').value);if(!o||typeof o!=='object'||!['tasks','projects','events','goals','notes','areas'].some(k=>Array.isArray(o[k])))throw 0}catch(e){toast('Isso não parece um backup do Planner');return}
+    await importData(o);
+  },
+  async 'tpl-import'(el){
+    try{const r=await fetch('./planos/'+encodeURIComponent(ds(el).file),{cache:'no-store'});if(!r.ok)throw 0;await importData(await r.json(),true)}catch(e){toast('Não foi possível carregar o plano')}
   },
   async 'clear-tasks'(){
     const n=S.tasks.length;if(!n){toast('Não há tarefas para excluir');return}

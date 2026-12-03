@@ -22,8 +22,10 @@ import { viewToday } from '../views/today.js';
 let route={name:'today'};
 function parseRoute(){
   const h=(location.hash||'').replace(/^#/,'')||'today';const p=h.split('-'),n=p[0];
-  if(n==='area')return{name:'area',id:p[1]};
-  if(n==='project')return{name:'project',id:p[1],tab:p[2]||'overview'};
+  // ids may contain hyphens (imported files): everything after the route name is the id,
+  // except a trailing project tab.
+  if(n==='area')return{name:'area',id:p.slice(1).join('-')};
+  if(n==='project'){const rest=p.slice(1),tabs=['overview','tasks','calendar','notes'],tab=rest.length>1&&tabs.includes(rest[rest.length-1])?rest.pop():'overview';return{name:'project',id:rest.join('-'),tab}}
   if(n==='tasks')return{name:'tasks',view:p[1]||UI.tview||'all'};
   if(n==='goals')return{name:p[1]==='weekly'?'goalsw':p[1]==='monthly'?'goalsm':p[1]==='annual'?'goalsy':'goals'};
   if(n==='projects')return{name:'projects',filter:p[1]||'all'};

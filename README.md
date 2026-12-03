@@ -21,7 +21,7 @@ Para produção (um único servidor serve a API e o app compilado):
 npm start          # compila e abre em http://localhost:3001
 ```
 
-`npm run build` grava a versão compilada na raiz do repositório (`index.html` + `assets/`), que é o que o GitHub Pages publica a partir de **main / root**. Depois de mudar o código, rode o build e faça commit desses arquivos.
+`npm run build` grava a versão compilada na raiz do repositório (`index.html` + `assets/` + `planos/`; os arquivos antigos de `assets/` ficam para quem ainda tem a página anterior em cache), que é o que o GitHub Pages publica a partir de **main / root**. Depois de mudar o código, rode o build e faça commit desses arquivos.
 
 Testes do banco de dados:
 

@@ -1,0 +1,1376 @@
+{
+ "planner": "plano",
+ "version": 1,
+ "areas": [
+  {
+   "id": "area-mauv",
+   "name": "MAUV & Trabalho",
+   "icon": "briefcase",
+   "color": "#FEA8BF",
+   "desc": "O estúdio e tudo o que paga as contas."
+  }
+ ],
+ "projects": [
+  {
+   "id": "proj-launch",
+   "areaId": "area-mauv",
+   "name": "Lançamento da MAUV",
+   "desc": "Plano de ação para lançar a MAUV em 05/01/2027: estratégia, marca, oferta, site, conteúdo, pré-lançamento, dia D e pós-lançamento.",
+   "color": "#F15780",
+   "status": "active",
+   "start": "2026-12-03",
+   "deadline": "2027-01-05",
+   "links": [],
+   "milestones": [
+    {
+     "id": "m107",
+     "title": "Estratégia e oferta definidas",
+     "date": "2026-12-09",
+     "done": false
+    },
+    {
+     "id": "m108",
+     "title": "Identidade visual pronta",
+     "date": "2026-12-14",
+     "done": false
+    },
+    {
+     "id": "m109",
+     "title": "Materiais da marca prontos",
+     "date": "2026-12-18",
+     "done": false
+    },
+    {
+     "id": "m110",
+     "title": "Site pronto (ainda privado)",
+     "date": "2026-12-23",
+     "done": false
+    },
+    {
+     "id": "m111",
+     "title": "Pré-lançamento no ar",
+     "date": "2026-12-28",
+     "done": false
+    },
+    {
+     "id": "m112",
+     "title": "Lançamento da MAUV",
+     "date": "2027-01-05",
+     "done": false
+    },
+    {
+     "id": "m113",
+     "title": "Revisão pós-lançamento",
+     "date": "2027-01-12",
+     "done": false
+    }
+   ],
+   "checklist": [],
+   "created": "2026-12-03"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "Definir posicionamento da MAUV",
+   "desc": "Para quem a MAUV existe, que problema resolve e por que ela e não outra.",
+   "status": "todo",
+   "priority": 3,
+   "due": "2026-12-05",
+   "date": "2026-12-04",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "estratégia"
+   ],
+   "subtasks": [
+    {
+     "id": "s2",
+     "t": "Público-alvo e persona principal",
+     "done": false
+    },
+    {
+     "id": "s3",
+     "t": "Proposta de valor em uma frase",
+     "done": false
+    },
+    {
+     "id": "s4",
+     "t": "Diferenciais frente a 3 concorrentes",
+     "done": false
+    },
+    {
+     "id": "s5",
+     "t": "Tom de voz (3 adjetivos)",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 120,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t6",
+   "title": "Definir serviços e pacotes de lançamento",
+   "desc": "O que será vendido no dia do lançamento.",
+   "status": "todo",
+   "priority": 3,
+   "due": "2026-12-08",
+   "date": "2026-12-07",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "oferta"
+   ],
+   "subtasks": [
+    {
+     "id": "s7",
+     "t": "Listar serviços de Tech & Design",
+     "done": false
+    },
+    {
+     "id": "s8",
+     "t": "Montar 3 pacotes (básico, completo, premium)",
+     "done": false
+    },
+    {
+     "id": "s9",
+     "t": "Definir o que entra e o que não entra em cada um",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 120,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t10",
+   "title": "Definir preços e condições",
+   "desc": "",
+   "status": "todo",
+   "priority": 3,
+   "due": "2026-12-09",
+   "date": "2026-12-08",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "oferta"
+   ],
+   "subtasks": [
+    {
+     "id": "s11",
+     "t": "Calcular custo/hora e margem",
+     "done": false
+    },
+    {
+     "id": "s12",
+     "t": "Preço de cada pacote",
+     "done": false
+    },
+    {
+     "id": "s13",
+     "t": "Condição especial de lançamento (ex.: 10% até 15/01)",
+     "done": false
+    },
+    {
+     "id": "s14",
+     "t": "Formas de pagamento",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 90,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t15",
+   "title": "Definir metas e números do lançamento",
+   "desc": "",
+   "status": "todo",
+   "priority": 2,
+   "due": "2026-12-09",
+   "date": "2026-12-09",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "estratégia"
+   ],
+   "subtasks": [
+    {
+     "id": "s16",
+     "t": "Meta de clientes em janeiro",
+     "done": false
+    },
+    {
+     "id": "s17",
+     "t": "Meta de inscritos na lista de espera",
+     "done": false
+    },
+    {
+     "id": "s18",
+     "t": "Meta de seguidores/visitas",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 45,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t19",
+   "title": "Finalizar identidade visual",
+   "desc": "",
+   "status": "todo",
+   "priority": 3,
+   "due": "2026-12-14",
+   "date": "2026-12-10",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "marca"
+   ],
+   "subtasks": [
+    {
+     "id": "s20",
+     "t": "Logo final e variações",
+     "done": false
+    },
+    {
+     "id": "s21",
+     "t": "Paleta de cores",
+     "done": false
+    },
+    {
+     "id": "s22",
+     "t": "Tipografia",
+     "done": false
+    },
+    {
+     "id": "s23",
+     "t": "Manual de marca resumido (1 página)",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 240,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t24",
+   "title": "Preparar sessão de fotos da marca",
+   "desc": "",
+   "status": "todo",
+   "priority": 2,
+   "due": "2026-12-11",
+   "date": "2026-12-10",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "marca"
+   ],
+   "subtasks": [
+    {
+     "id": "s25",
+     "t": "Moodboard",
+     "done": false
+    },
+    {
+     "id": "s26",
+     "t": "Locação e figurino",
+     "done": false
+    },
+    {
+     "id": "s27",
+     "t": "Lista de fotos necessárias (site, perfis, posts)",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 60,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t28",
+   "title": "Editar e organizar as fotos",
+   "desc": "",
+   "status": "todo",
+   "priority": 2,
+   "due": "2026-12-16",
+   "date": "2026-12-15",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "marca"
+   ],
+   "subtasks": [],
+   "notes": "",
+   "est": 120,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t29",
+   "title": "Criar templates de redes sociais",
+   "desc": "",
+   "status": "todo",
+   "priority": 2,
+   "due": "2026-12-18",
+   "date": "2026-12-15",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "marca",
+    "conteúdo"
+   ],
+   "subtasks": [
+    {
+     "id": "s30",
+     "t": "Post de feed",
+     "done": false
+    },
+    {
+     "id": "s31",
+     "t": "Stories",
+     "done": false
+    },
+    {
+     "id": "s32",
+     "t": "Capa de destaques",
+     "done": false
+    },
+    {
+     "id": "s33",
+     "t": "Carrossel",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 180,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t34",
+   "title": "Preparar materiais comerciais",
+   "desc": "",
+   "status": "todo",
+   "priority": 2,
+   "due": "2026-12-18",
+   "date": "2026-12-16",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "oferta"
+   ],
+   "subtasks": [
+    {
+     "id": "s35",
+     "t": "Apresentação/portfólio em PDF",
+     "done": false
+    },
+    {
+     "id": "s36",
+     "t": "Modelo de proposta comercial",
+     "done": false
+    },
+    {
+     "id": "s37",
+     "t": "Modelo de contrato",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 180,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t38",
+   "title": "Configurar perfis e contas da marca",
+   "desc": "",
+   "status": "todo",
+   "priority": 2,
+   "due": "2026-12-12",
+   "date": "2026-12-11",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "operação"
+   ],
+   "subtasks": [
+    {
+     "id": "s39",
+     "t": "Instagram e LinkedIn com bio e link",
+     "done": false
+    },
+    {
+     "id": "s40",
+     "t": "E-mail profissional",
+     "done": false
+    },
+    {
+     "id": "s41",
+     "t": "WhatsApp Business",
+     "done": false
+    },
+    {
+     "id": "s42",
+     "t": "Domínio",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 60,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t43",
+   "title": "Escrever os textos do site",
+   "desc": "",
+   "status": "todo",
+   "priority": 3,
+   "due": "2026-12-17",
+   "date": "2026-12-15",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "site"
+   ],
+   "subtasks": [
+    {
+     "id": "s44",
+     "t": "Home",
+     "done": false
+    },
+    {
+     "id": "s45",
+     "t": "Serviços e pacotes",
+     "done": false
+    },
+    {
+     "id": "s46",
+     "t": "Sobre",
+     "done": false
+    },
+    {
+     "id": "s47",
+     "t": "Contato / agendamento",
+     "done": false
+    },
+    {
+     "id": "s48",
+     "t": "FAQ",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 180,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t49",
+   "title": "Montar o site",
+   "desc": "",
+   "status": "todo",
+   "priority": 3,
+   "due": "2026-12-22",
+   "date": "2026-12-18",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "site"
+   ],
+   "subtasks": [
+    {
+     "id": "s50",
+     "t": "Estrutura e layout",
+     "done": false
+    },
+    {
+     "id": "s51",
+     "t": "Portfólio com 3 a 6 projetos",
+     "done": false
+    },
+    {
+     "id": "s52",
+     "t": "Formulário de contato e lista de espera",
+     "done": false
+    },
+    {
+     "id": "s53",
+     "t": "Versão mobile",
+     "done": false
+    },
+    {
+     "id": "s54",
+     "t": "SEO básico (títulos, descrições, imagem de compartilhamento)",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 480,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t55",
+   "title": "Testar e revisar o site",
+   "desc": "",
+   "status": "todo",
+   "priority": 3,
+   "due": "2026-12-23",
+   "date": "2026-12-22",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "site"
+   ],
+   "subtasks": [
+    {
+     "id": "s56",
+     "t": "Testar formulários",
+     "done": false
+    },
+    {
+     "id": "s57",
+     "t": "Revisar textos e links",
+     "done": false
+    },
+    {
+     "id": "s58",
+     "t": "Testar no celular",
+     "done": false
+    },
+    {
+     "id": "s59",
+     "t": "Configurar Analytics",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 90,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t60",
+   "title": "Planejar o calendário de conteúdo do lançamento",
+   "desc": "Do aquecimento (28/12) até uma semana depois do lançamento (12/01).",
+   "status": "todo",
+   "priority": 2,
+   "due": "2026-12-18",
+   "date": "2026-12-17",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "conteúdo"
+   ],
+   "subtasks": [],
+   "notes": "",
+   "est": 90,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t61",
+   "title": "Produzir conteúdos de aquecimento",
+   "desc": "",
+   "status": "todo",
+   "priority": 2,
+   "due": "2026-12-27",
+   "date": "2026-12-19",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "conteúdo"
+   ],
+   "subtasks": [
+    {
+     "id": "s62",
+     "t": "Bastidores da criação da marca",
+     "done": false
+    },
+    {
+     "id": "s63",
+     "t": "\"Por que a MAUV existe\"",
+     "done": false
+    },
+    {
+     "id": "s64",
+     "t": "3 dicas de valor para o público",
+     "done": false
+    },
+    {
+     "id": "s65",
+     "t": "Teaser com a data 05/01",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 300,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t66",
+   "title": "Criar página de lista de espera",
+   "desc": "",
+   "status": "todo",
+   "priority": 2,
+   "due": "2026-12-23",
+   "date": "2026-12-21",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "site",
+    "divulgação"
+   ],
+   "subtasks": [],
+   "notes": "",
+   "est": 90,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t67",
+   "title": "Preparar e-mails do lançamento",
+   "desc": "",
+   "status": "todo",
+   "priority": 2,
+   "due": "2026-12-27",
+   "date": "2026-12-23",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "divulgação"
+   ],
+   "subtasks": [
+    {
+     "id": "s68",
+     "t": "Boas-vindas da lista de espera",
+     "done": false
+    },
+    {
+     "id": "s69",
+     "t": "Aviso 3 dias antes",
+     "done": false
+    },
+    {
+     "id": "s70",
+     "t": "E-mail do dia do lançamento",
+     "done": false
+    },
+    {
+     "id": "s71",
+     "t": "Último dia da condição especial",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 120,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t72",
+   "title": "Publicar o anúncio do lançamento",
+   "desc": "",
+   "status": "todo",
+   "priority": 3,
+   "due": "2026-12-28",
+   "date": "2026-12-28",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "divulgação"
+   ],
+   "subtasks": [],
+   "notes": "",
+   "est": 45,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t73",
+   "title": "Postar conteúdos de aquecimento",
+   "desc": "Um conteúdo por dia, seguindo o calendário.",
+   "status": "todo",
+   "priority": 2,
+   "due": "2027-01-04",
+   "date": "2026-12-28",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "conteúdo"
+   ],
+   "subtasks": [],
+   "notes": "",
+   "est": 30,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t74",
+   "title": "Convidar contatos pessoais e parceiros",
+   "desc": "",
+   "status": "todo",
+   "priority": 2,
+   "due": "2026-12-30",
+   "date": "2026-12-29",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "divulgação"
+   ],
+   "subtasks": [
+    {
+     "id": "s75",
+     "t": "Lista de 30 contatos",
+     "done": false
+    },
+    {
+     "id": "s76",
+     "t": "Mensagem personalizada",
+     "done": false
+    },
+    {
+     "id": "s77",
+     "t": "Pedir indicações e compartilhamentos",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 90,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t78",
+   "title": "Ensaiar a live de lançamento",
+   "desc": "",
+   "status": "todo",
+   "priority": 2,
+   "due": "2027-01-04",
+   "date": "2027-01-03",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "dia D"
+   ],
+   "subtasks": [
+    {
+     "id": "s79",
+     "t": "Roteiro da live",
+     "done": false
+    },
+    {
+     "id": "s80",
+     "t": "Teste de áudio, luz e internet",
+     "done": false
+    },
+    {
+     "id": "s81",
+     "t": "Oferta e CTA claros",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 90,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t82",
+   "title": "Checklist final do lançamento",
+   "desc": "",
+   "status": "todo",
+   "priority": 3,
+   "due": "2027-01-04",
+   "date": "2027-01-04",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "dia D"
+   ],
+   "subtasks": [
+    {
+     "id": "s83",
+     "t": "Site público e formulários testados",
+     "done": false
+    },
+    {
+     "id": "s84",
+     "t": "Posts e stories agendados",
+     "done": false
+    },
+    {
+     "id": "s85",
+     "t": "E-mails agendados",
+     "done": false
+    },
+    {
+     "id": "s86",
+     "t": "Link da live divulgado",
+     "done": false
+    },
+    {
+     "id": "s87",
+     "t": "Pagamento e agenda prontos para receber clientes",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 60,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t88",
+   "title": "Abrir o site ao público e publicar o lançamento",
+   "desc": "",
+   "status": "todo",
+   "priority": 4,
+   "due": "2027-01-05",
+   "date": "2027-01-05",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "dia D"
+   ],
+   "subtasks": [],
+   "notes": "",
+   "est": 60,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t89",
+   "title": "Responder mensagens e propostas do dia",
+   "desc": "",
+   "status": "todo",
+   "priority": 4,
+   "due": "2027-01-05",
+   "date": "2027-01-05",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "dia D"
+   ],
+   "subtasks": [],
+   "notes": "",
+   "est": 120,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t90",
+   "title": "Fazer follow-up com interessados",
+   "desc": "",
+   "status": "todo",
+   "priority": 3,
+   "due": "2027-01-08",
+   "date": "2027-01-06",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "vendas"
+   ],
+   "subtasks": [
+    {
+     "id": "s91",
+     "t": "Lista de quem pediu orçamento",
+     "done": false
+    },
+    {
+     "id": "s92",
+     "t": "Enviar propostas",
+     "done": false
+    },
+    {
+     "id": "s93",
+     "t": "Lembrete em 48h",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 120,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t94",
+   "title": "Agradecer e pedir depoimentos",
+   "desc": "",
+   "status": "todo",
+   "priority": 2,
+   "due": "2027-01-09",
+   "date": "2027-01-08",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "pós"
+   ],
+   "subtasks": [],
+   "notes": "",
+   "est": 45,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  },
+  {
+   "id": "t95",
+   "title": "Analisar resultados do lançamento",
+   "desc": "",
+   "status": "todo",
+   "priority": 2,
+   "due": "2027-01-12",
+   "date": "2027-01-11",
+   "start": "",
+   "end": "",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalIds": [
+    "goal-launch"
+   ],
+   "tags": [
+    "pós"
+   ],
+   "subtasks": [
+    {
+     "id": "s96",
+     "t": "Visitas no site",
+     "done": false
+    },
+    {
+     "id": "s97",
+     "t": "Inscritos e seguidores",
+     "done": false
+    },
+    {
+     "id": "s98",
+     "t": "Propostas enviadas e fechadas",
+     "done": false
+    },
+    {
+     "id": "s99",
+     "t": "O que repetir e o que mudar",
+     "done": false
+    }
+   ],
+   "notes": "",
+   "est": 60,
+   "rec": null,
+   "created": "2026-12-03",
+   "completed": "",
+   "eventId": null,
+   "reminder": null
+  }
+ ],
+ "events": [
+  {
+   "id": "e100",
+   "title": "Kick-off do lançamento da MAUV",
+   "desc": "Revisar o plano, as datas e as prioridades da semana.",
+   "date": "2026-12-04",
+   "start": "09:00",
+   "end": "10:00",
+   "allDay": false,
+   "color": "#C7B5F4",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "location": "",
+   "priority": 0,
+   "rec": null,
+   "reminder": 30,
+   "notes": "",
+   "taskIds": [],
+   "ex": null
+  },
+  {
+   "id": "e101",
+   "title": "Sessão de fotos da marca",
+   "desc": "",
+   "date": "2026-12-12",
+   "start": "14:00",
+   "end": "17:00",
+   "allDay": false,
+   "color": "#FEA8BF",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "location": "A definir",
+   "priority": 0,
+   "rec": null,
+   "reminder": 30,
+   "notes": "",
+   "taskIds": [],
+   "ex": null
+  },
+  {
+   "id": "e102",
+   "title": "Revisão do site",
+   "desc": "",
+   "date": "2026-12-23",
+   "start": "10:00",
+   "end": "11:30",
+   "allDay": false,
+   "color": "#80D2F9",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "location": "",
+   "priority": 0,
+   "rec": null,
+   "reminder": 30,
+   "notes": "",
+   "taskIds": [],
+   "ex": null
+  },
+  {
+   "id": "e103",
+   "title": "Início do pré-lançamento",
+   "desc": "Anúncio público da data 05/01.",
+   "date": "2026-12-28",
+   "start": "09:00",
+   "end": "09:30",
+   "allDay": false,
+   "color": "#FEC30B",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "location": "",
+   "priority": 0,
+   "rec": null,
+   "reminder": 30,
+   "notes": "",
+   "taskIds": [],
+   "ex": null
+  },
+  {
+   "id": "e104",
+   "title": "Lançamento da MAUV",
+   "desc": "",
+   "date": "2027-01-05",
+   "start": "",
+   "end": "",
+   "allDay": true,
+   "color": "#F15780",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "location": "",
+   "priority": 4,
+   "rec": null,
+   "reminder": 30,
+   "notes": "",
+   "taskIds": [],
+   "ex": null
+  },
+  {
+   "id": "e105",
+   "title": "Live de lançamento",
+   "desc": "",
+   "date": "2027-01-05",
+   "start": "19:00",
+   "end": "20:00",
+   "allDay": false,
+   "color": "#F15780",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "location": "",
+   "priority": 4,
+   "rec": null,
+   "reminder": 60,
+   "notes": "",
+   "taskIds": [],
+   "ex": null
+  },
+  {
+   "id": "e106",
+   "title": "Revisão pós-lançamento",
+   "desc": "",
+   "date": "2027-01-12",
+   "start": "10:00",
+   "end": "11:00",
+   "allDay": false,
+   "color": "#90E696",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "location": "",
+   "priority": 0,
+   "rec": null,
+   "reminder": 30,
+   "notes": "",
+   "taskIds": [],
+   "ex": null
+  }
+ ],
+ "goals": [
+  {
+   "id": "goal-launch",
+   "title": "Lançar a MAUV em 05/01",
+   "desc": "Progresso automático pelas tarefas do plano.",
+   "type": "percent",
+   "scope": "month",
+   "period": "2027-01",
+   "target": 100,
+   "unit": "",
+   "current": 0,
+   "value": 0,
+   "auto": true,
+   "checklist": [],
+   "done": false,
+   "deadline": "2027-01-05",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "parentId": null
+  },
+  {
+   "id": "goal-clients",
+   "title": "Fechar os 3 primeiros clientes",
+   "desc": "",
+   "type": "numeric",
+   "scope": "month",
+   "period": "2027-01",
+   "target": 3,
+   "unit": "clientes",
+   "current": 0,
+   "value": 0,
+   "auto": false,
+   "checklist": [],
+   "done": false,
+   "deadline": "2027-01-31",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "parentId": null
+  }
+ ],
+ "notes": [
+  {
+   "id": "n114",
+   "title": "Plano de ação: lançamento da MAUV (05/01/2027)",
+   "tags": [
+    "lançamento"
+   ],
+   "created": "2026-12-03",
+   "updated": "2026-12-03",
+   "areaId": "area-mauv",
+   "projectId": "proj-launch",
+   "goalId": null,
+   "eventId": null,
+   "body": "# Lançamento da MAUV, 05/01/2027\n\n## Fases\n- **03 a 09/12, Estratégia e oferta:** posicionamento, serviços, pacotes, preços e metas.\n- **10 a 18/12, Marca:** identidade visual, fotos, templates, perfis e materiais comerciais.\n- **15 a 27/12, Site e conteúdo:** textos, site, lista de espera, calendário de conteúdo e e-mails.\n- **28/12 a 04/01, Pré-lançamento:** anúncio da data, aquecimento diário, convites e ensaio da live.\n- **05/01, Dia D:** site público, posts, e-mails, live às 19h e atendimento.\n- **06 a 12/01, Pós-lançamento:** follow-up, depoimentos e análise dos resultados.\n\n## Atenção\n- 24, 25 e 31/12 e 01/01 ficaram livres (feriados).\n- Condição especial de lançamento: defina até 09/12.\n\n## Metas\n- Lançar em 05/01 (progresso pelas tarefas).\n- 3 primeiros clientes até 31/01."
+  }
+ ],
+ "inbox": []
+}

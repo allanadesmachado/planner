@@ -14,8 +14,7 @@
     "build": "vite build",
     "start": "npm run build && npm run server",
     "preview": "vite preview",
-    "test": "node --no-warnings --test tests/*.test.js",
-    "prebuild": "node -e \"require('fs').rmSync('assets',{recursive:true,force:true})\""
+    "test": "node --no-warnings --test tests/*.test.js"
   },
   "devDependencies": {
     "concurrently": "^10.1.0",
